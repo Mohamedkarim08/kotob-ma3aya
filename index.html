@@ -697,5 +697,18 @@ if(inputBox){
   inputBox.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendKTBK(); } };
 }
 </script>
+   <script>
+document.getElementById('ktbk-btn').onclick = function(){
+  var b = document.getElementById('ktbk-box');
+  if(!b) return;
+  b.style.display = (b.style.display === 'flex' || b.style.display === 'block') ? 'none' : 'flex';
+};
+var x = document.getElementById('ktbk-x');
+if(x){
+  x.onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
+}
+</script>
+</body>
+</html>
 </body>
 </html>
