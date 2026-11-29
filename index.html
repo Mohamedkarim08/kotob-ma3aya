@@ -697,18 +697,66 @@ if(inputBox){
   inputBox.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendKTBK(); } };
 }
 </script>
-   <script>
+  <style>
+#ktbk-box{
+  position: fixed !important;
+  bottom: 85px !important;
+  left: 20px !important;
+  width: 320px !important;
+  max-width: 90vw !important;
+  height: 420px !important;
+  max-height: 70vh !important;
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  z-index: 9999;
+  overflow: hidden;
+}
+</style>
+<script>
+var sendBtn = document.getElementById('ktbk-send');
+var inputBox = document.getElementById('ktbk-input');
+var msgBox = document.getElementById('ktbk-msg');
+
+function sendKTBK(){
+  if(!inputBox || !msgBox) return;
+  var v = inputBox.value.trim();
+  if(!v) return; // لو فاضي متعملش حاجة خالص
+  msgBox.innerHTML += '<div style="text-align:left;background:#dcf8c6;padding:8px;border-radius:10px;margin:5px">'+v+'</div>';
+  inputBox.value = '';
+  msgBox.scrollTop = msgBox.scrollHeight;
+
+  var reply = 'أهلا بيك في كتبك معايا! 😊 تقدر تكتبلي: اختبار، اشرح، ترجم، أو لخص، وأنا هجاوبك على طول. والزراير اللي قصدتها هي الزراير اللي فوق الشات هنا زي اختبار واشرح.';
+  var low = v.toLowerCase();
+  if(v.includes('اهلا') || v.includes('أهلا') || v.includes('السلام') || v.includes('هاي') || v.includes('ازيك')) reply = 'أهلا بيك! 😊 عامل ايه؟ تحب أعملك ايه؟ اكتب: اختبار، اشرح، ترجم، أو لخص.';
+  else if(v.includes('اختبار')) reply = 'يلا اختبار سريع: ما هي عاصمة مصر؟ أ) القاهرة ب) أسوان ج) الإسكندرية';
+  else if(v.includes('اشرح')) reply = 'هشرحلك ببساطة: الدرس بيتكلم عن أهم الأماكن السياحية في مصر زي الأهرامات.';
+  else if(v.includes('ترجم')) reply = 'Pyramids = الأهرامات. Temple = معبد.';
+  else if(v.includes('لخص')) reply = 'ملخص سريع: مصر فيها آثار كتير، وأشهرها الأهرامات ومعبد الكرنك.';
+
+  setTimeout(function(){
+    msgBox.innerHTML += '<div style="background:#fff;padding:8px;border-radius:10px;margin:5px">'+reply+'</div>';
+    msgBox.scrollTop = msgBox.scrollHeight;
+  }, 500);
+}
+
+if(sendBtn){
+  sendBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendKTBK(); };
+}
+if(inputBox){
+  inputBox.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendKTBK(); } };
+}
+
+// زرار الفتح والقفل
 document.getElementById('ktbk-btn').onclick = function(){
   var b = document.getElementById('ktbk-box');
   if(!b) return;
-  b.style.display = (b.style.display === 'flex' || b.style.display === 'block') ? 'none' : 'flex';
+  b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
 };
 var x = document.getElementById('ktbk-x');
-if(x){
-  x.onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
-}
+if(x){ x.onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; }; }
 </script>
-</body>
-</html>
 </body>
 </html>
