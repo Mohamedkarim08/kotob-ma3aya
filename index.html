@@ -644,8 +644,10 @@ function quickAsk(t){
   inp.value = t;
   sendAIMessage();
 }
-document.getElementById('ai-send').onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendAIMessage(); };
-document.getElementById('ai-input').onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendAIMessage(); } };
+var aiSendBtn = document.querySelector('.ai-send');
+if(aiSendBtn){ aiSendBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendAIMessage(); }; }
+var aiInp = document.getElementById('ai-input');
+if(aiInp){ aiInp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendAIMessage(); } }; }
 </script>
 </body>
 </html>
