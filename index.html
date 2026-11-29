@@ -574,8 +574,7 @@ const LINKS = {
 function linkBtn(text, url){ return `<a class="ktbk-link" href="${url}" target="_blank">${text} 🔗</a>`; }
 function reply(q){
   let qq = q.toLowerCase();
-  if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام')) return 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / اشترك / عباقرة / ذكاء / دعم / طلب كتاب';
-  if(qq.includes('اشعار') || qq.includes('تنبيه')) return '🔔 عشان توصلك إشعارات الموقع، دوس على زرار (اشترك في إشعارات الموقع) اللي تحت، وبعدها دوس سماح ✅';
+ if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام')) return 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب';
   if(qq.includes('التزام')) return '📝 فورم الالتزام 👇' + linkBtn('ادخل فورم الالتزام', LINKS.eltzam);
   if(qq.includes('عباقرة') || qq.includes('عبقري') || qq.includes('تحدي')) return '🧠🔥 <b>تحدي العباقرة</b><br>السؤال عليه 10 درجات، واللي يحله ياخد شهادة "عبقري كتبك معايا" باسمه' + linkBtn('ادخل تحدي العباقرة', LINKS.abakira);
   if(qq.includes('رابعة') || qq.includes('ابتدائي')) return '🧠 <b>اختبار ذكاء - رابعة ابتدائي</b><br>5 أسئلة، اللي يجيب 5/5 ياخد شهادة' + linkBtn('ادخل اختبار رابعة ابتدائي', LINKS.zaka2_4);
