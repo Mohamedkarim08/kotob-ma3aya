@@ -616,6 +616,36 @@ document.getElementById('ktbk-btn').onclick = function(){
   b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
 };
 document.getElementById('ktbk-x').onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
+ function addAIMsg(html, isUser){
+  const box = document.getElementById('ai-messages');
+  const d = document.createElement('div');
+  d.className = 'ai-m ' + (isUser ? 'ai-u' : 'ai-b');
+  if(isUser){ d.textContent = html; } else { d.innerHTML = html; }
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+function sendAIMessage(){
+  const inp = document.getElementById('ai-input');
+  if(!inp) return;
+  const val = inp.value.trim();
+  if(!val) return;
+  addAIMsg(val, true);
+  inp.value = '';
+  setTimeout(()=>{
+    let r = 'تمام، فهمتك ✅<br>اكتبلي المسألة أو الدرس اللي عايز شرحه، وأنا هشرحهولك خطوة بخطوة.';
+    if(val.includes('مسألة') || val.includes('حل')) r = 'ابعتلي المسألة كاملة بالأرقام، وأنا هحلهالك خطوة بخطوة ✅';
+    if(val.includes('اشرح')) r = 'تمام، ابعتلي اسم الدرس، وأنا هشرحهولك بطريقة سهلة ✅';
+    addAIMsg(r, false);
+  }, 400);
+}
+function quickAsk(t){
+  const inp = document.getElementById('ai-input');
+  inp.value = t;
+  sendAIMessage();
+}
+document.getElementById('ai-send').onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendAIMessage(); };
+document.getElementById('ai-input').onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendAIMessage(); } };
 </script>
 </body>
 </html>
