@@ -530,19 +530,21 @@ function toggleAIChat(){ var w=document.getElementById('ai-chat-window'); if(w){
 #sendBtn{background:#25D366;color:#fff;border:none;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
 .icon-btn{background:#f0f0f0;border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
 
-/* البوت التاني - كتبك معايا */
+<style>
 #ktbk-btn{position:fixed;bottom:20px;left:20px;width:55px;height:55px;background:#7c5cff;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,.3);}
-#ktbk-box{position:fixed;bottom:85px;left:20px;width:320px;max-width:calc(100vw - 40px);background:#ECE5DD;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:none;flex-direction:column;z-index:9999}
+#ktbk-box{position:fixed;bottom:85px;left:20px;width:320px;max-width:calc(100vw - 40px);height:420px;max-height:70vh;background:#ECE5DD;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:none;flex-direction:column;z-index:9999}
 #ktbk-head{background:#075E54;color:#fff;padding:12px;display:flex;justify-content:space-between;font-weight:bold}
-#ktbk-msgs{height:320px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;direction:rtl;text-align:right;background:#ECE5DD}
-.ktbk-m{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.6;word-break:break-word}
-.ktbk-b{background:#fff}
+#ktbk-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;direction:rtl;text-align:right;background:#ECE5DD}
+.ktbk-m{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.6;word-break:break-word;max-width:90%}
+.ktbk-b{background:#fff;align-self:flex-start}
 .ktbk-u{background:#DCF8C6;color:#111;align-self:flex-end}
 #ktbk-in{display:flex;padding:10px;gap:8px;border-top:1px solid #eee;background:#fff}
 #ktbk-input{flex:1;padding:10px;border:1px solid #ddd;border-radius:10px;outline:none}
 #ktbk-send{background:#25D366;color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
 .ktbk-link{display:block;text-align:center;background:#25D366;color:#fff!important;padding:11px;border-radius:12px;text-decoration:none!important;font-weight:bold;margin:8px 0}
+</style>
 
+<script>
 const LINKS = {
   youtube: 'https://www.youtube.com/@kotobma3aya',
   youtube_sub: 'https://www.youtube.com/@kotobma3aya?sub_confirmation=1',
@@ -560,6 +562,7 @@ const LINKS = {
 function linkBtn(text, url){ return `<a class="ktbk-link" href="${url}" target="_blank">${text} 🔗</a>`; }
 function reply(q){
   let qq = q.toLowerCase();
+  if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام')) return 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / اشترك / عباقرة / ذكاء / دعم / طلب كتاب';
   if(qq.includes('اشترك')) return '🔴 اشترك في قناة كتبك معايا وفعّل الجرس 🔔' + linkBtn('اشترك في القناة', LINKS.youtube_sub);
   if(qq.includes('اشعار') || qq.includes('تنبيه')) return '🔔 عشان توصلك إشعارات الموقع، دوس على زرار (اشترك في إشعارات الموقع) اللي تحت، وبعدها دوس سماح ✅';
   if(qq.includes('التزام')) return '📝 فورم الالتزام 👇' + linkBtn('ادخل فورم الالتزام', LINKS.eltzam);
@@ -580,176 +583,26 @@ function reply(q){
   return '💙 اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / اشترك / عباقرة / ذكاء';
 }
 function addMsg(html, isUser){
-  const msgsBox = document.getElementById('aiChatBody') || document.getElementById('ktbk-msgs');
+  const msgsBox = document.getElementById('ktbk-msgs');
   const d = document.createElement('div');
   d.className = 'ktbk-m ' + (isUser ? 'ktbk-u' : 'ktbk-b');
   if(isUser){ d.textContent = html; } else { d.innerHTML = html; }
-  if(msgsBox){
-    msgsBox.appendChild(d);
-    msgsBox.scrollTop = msgsBox.scrollHeight;
-  }
+  if(msgsBox){ msgsBox.appendChild(d); msgsBox.scrollTop = msgsBox.scrollHeight; }
   return d;
 }
 function sendMsg(){
   const inp = document.getElementById('ktbk-input');
+  if(!inp) return;
   const val = inp.value.trim();
   if(!val) return;
   addMsg(val, true);
   inp.value = '';
   setTimeout(()=>{ addMsg(reply(val), false); }, 300);
-</script>
-<style>
-#rate-box{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.1);margin:20px auto;max-width:400px;direction:rtl}
-#rate-box h3{margin:0 0 10px;font-size:19px}
-.rate-stars{font-size:35px;cursor:pointer;letter-spacing:5px}
-.rate-stars span{color:#ddd;transition:.2s}
-.rate-stars span.active{color:#FFC107}
-#rate-msg{margin-top:10px;font-weight:bold;color:#7c5cff;min-height:22px}
-#rate-count{font-size:13px;color:#777;margin-top:5px}
-#rate-input{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-top:10px;outline:none;box-sizing:border-box}
-#rate-send{background:#7c5cff;color:#fff;border:none;padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:bold;margin-top:10px;width:100%}
-</style>
-<script>
-function sendAIMessage(){
-  var box = document.getElementById('ai-chat-window');
-  if(!box) return;
-  box.style.position = 'fixed';
-  box.style.bottom = '80px';
-  box.style.right = '20px';
-  box.style.zIndex = '9999';
-  box.style.display = 'block';
-  var inp = box.querySelector('input');
-  if(!inp) return;
-  var v = inp.value.trim();
-  if(!v) return;
-  var msgs = document.getElementById('ai-msgs') || box;
-  msgs.innerHTML += '<div style="text-align:left;background:#dcf8c6;padding:8px;border-radius:10px;margin:5px">'+v+'</div>';
-  inp.value = '';
-  msgs.scrollTop = msgs.scrollHeight;
-  var reply = 'تمام، فهمت سؤالك. جرب تدوس على زرار من اللي فوق عشان أجاوبك بسرعة.';
-  if(v.includes('اختبار')) reply = 'تمام! يلا اختبار سريع: ما هي عاصمة مصر؟ أ) القاهرة ب) أسوان ج) الإسكندرية';
-  else if(v.includes('اشرح')) reply = 'تمام، هشرحلك ببساطة: الدرس بيتكلم عن أهم الأماكن السياحية في مصر، زي الأهرامات ومعبد الكرنك.';
-  else if(v.includes('ترجم')) reply = 'Pyramids = الأهرامات. Temple = معبد. Tourist = سائح.';
-  else if(v.includes('لخص')) reply = 'ملخص سريع: مصر فيها آثار كتير، وأشهرها الأهرامات ومعبد الكرنك، وبييجي ليها سياح من كل العالم.';
-  setTimeout(function(){
-    msgs.innerHTML += '<div style="background:#fff;padding:8px;border-radius:10px;margin:5px">'+reply+'</div>';
-    msgs.scrollTop = msgs.scrollHeight;
-  }, 600);
 }
-
-function quickAsk(t){
-  var box = document.getElementById('ai-chat-window');
-  if(!box) return;
-  var inp = box.querySelector('input');
-  if(!inp) return;
-  inp.value = t;
-  inp.focus();
-  sendAIMessage();
-}
-
-setTimeout(function(){
-  var box = document.getElementById('ai-chat-window');
-  if(!box) return;
-  var btns = box.querySelectorAll('button');
-  btns.forEach(function(b){
-    if(b.textContent.includes('إرسال') || b.textContent.includes('ارسال')){
-      b.onclick = function(){ sendAIMessage(); };
-    }
-  });
-  var inp = box.querySelector('input');
-  if(inp){
-    inp.onkeydown = function(e){
-      if(e.key === 'Enter'){ sendAIMessage(); }
-    };
-  }
-}, 500);
-
-document.addEventListener('click', function(e){
-  var t = e.target.textContent || '';
-  if(t.includes('إرسال') || t.includes('ارسال')){
-    sendAIMessage();
-  }
-});
-</script>
-<script>
 var sendBtn = document.getElementById('ktbk-send');
+if(sendBtn){ sendBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendMsg(); }; }
 var inputBox = document.getElementById('ktbk-input');
-var msgBox = document.getElementById('ktbk-msg');
-function sendKTBK(){
-  var v = inputBox.value.trim();
-  if(!v) return;
-  msgBox.innerHTML += '<div style="text-align:left;background:#dcf8c6;padding:8px;border-radius:10px;margin:5px">'+v+'</div>';
-  inputBox.value = '';
-  msgBox.scrollTop = msgBox.scrollHeight;
-  var reply = 'تمام فهمت، جرب تدوس على زرار من اللي فوق.';
-  if(v.includes('اختبار')) reply = 'يلا اختبار سريع: ما هي عاصمة مصر؟ أ) القاهرة ب) أسوان ج) الإسكندرية';
-  else if(v.includes('اشرح')) reply = 'هشرحلك ببساطة: الدرس بيتكلم عن أهم الأماكن السياحية في مصر زي الأهرامات.';
-  else if(v.includes('ترجم')) reply = 'Pyramids = الأهرامات. Temple = معبد.';
-  setTimeout(function(){
-    msgBox.innerHTML += '<div style="background:#fff;padding:8px;border-radius:10px;margin:5px">'+reply+'</div>';
-    msgBox.scrollTop = msgBox.scrollHeight;
-  }, 500);
-}
-if(sendBtn){
-  sendBtn.onclick = function(e){ e.preventDefault(); sendKTBK(); };
-}
-if(inputBox){
-  inputBox.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendKTBK(); } };
-}
-</script>
-  <style>
-#ktbk-box{
-  position: fixed !important;
-  bottom: 85px !important;
-  left: 20px !important;
-  width: 320px !important;
-  max-width: 90vw !important;
-  height: 420px !important;
-  max-height: 70vh !important;
-  display: none;
-  flex-direction: column;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,.25);
-  z-index: 9999;
-  overflow: hidden;
-}
-</style>
-<script>
-var sendBtn = document.getElementById('ktbk-send');
-var inputBox = document.getElementById('ktbk-input');
-var msgBox = document.getElementById('ktbk-msg');
-
-function sendKTBK(){
-  if(!inputBox || !msgBox) return;
-  var v = inputBox.value.trim();
-  if(!v) return; // لو فاضي متعملش حاجة خالص
-  msgBox.innerHTML += '<div style="text-align:left;background:#dcf8c6;padding:8px;border-radius:10px;margin:5px">'+v+'</div>';
-  inputBox.value = '';
-  msgBox.scrollTop = msgBox.scrollHeight;
-
-  var reply = 'أهلا بيك في كتبك معايا! 😊 تقدر تكتبلي: اختبار، اشرح، ترجم، أو لخص، وأنا هجاوبك على طول. والزراير اللي قصدتها هي الزراير اللي فوق الشات هنا زي اختبار واشرح.';
-  var low = v.toLowerCase();
-  if(v.includes('اهلا') || v.includes('أهلا') || v.includes('السلام') || v.includes('هاي') || v.includes('ازيك')) reply = 'أهلا بيك! 😊 عامل ايه؟ تحب أعملك ايه؟ اكتب: اختبار، اشرح، ترجم، أو لخص.';
-  else if(v.includes('اختبار')) reply = 'يلا اختبار سريع: ما هي عاصمة مصر؟ أ) القاهرة ب) أسوان ج) الإسكندرية';
-  else if(v.includes('اشرح')) reply = 'هشرحلك ببساطة: الدرس بيتكلم عن أهم الأماكن السياحية في مصر زي الأهرامات.';
-  else if(v.includes('ترجم')) reply = 'Pyramids = الأهرامات. Temple = معبد.';
-  else if(v.includes('لخص')) reply = 'ملخص سريع: مصر فيها آثار كتير، وأشهرها الأهرامات ومعبد الكرنك.';
-
-  setTimeout(function(){
-    msgBox.innerHTML += '<div style="background:#fff;padding:8px;border-radius:10px;margin:5px">'+reply+'</div>';
-    msgBox.scrollTop = msgBox.scrollHeight;
-  }, 500);
-}
-
-if(sendBtn){
-  sendBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendKTBK(); };
-}
-if(inputBox){
-  inputBox.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendKTBK(); } };
-}
-
-// زرار الفتح والقفل
+if(inputBox){ inputBox.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendMsg(); } }; }
 document.getElementById('ktbk-btn').onclick = function(){
   var b = document.getElementById('ktbk-box');
   if(!b) return;
