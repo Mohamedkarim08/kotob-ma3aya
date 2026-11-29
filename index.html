@@ -648,7 +648,12 @@ function sendAIMessage(){
 (function(){
   var boxEl = document.getElementById('ktb-box');
   if(!boxEl) return;
-  var btn = boxEl.querySelector('button');
+ var btns = boxEl.querySelectorAll('button');
+var btn = null;
+for(var i=0; i<btns.length; i++){
+  if(btns[i].textContent.indexOf('إرسال') !== -1){ btn = btns[i]; break; }
+}
+if(!btn && btns.length) btn = btns[btns.length-1];
   var inp = boxEl.querySelector('input');
   if(btn) btn.onclick = function(e){ e.preventDefault(); sendAIMessage(); };
   if(inp) inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendAIMessage(); } };
