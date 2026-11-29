@@ -597,15 +597,8 @@ function sendMsg(){
   addMsg(val, true);
   inp.value = '';
   setTimeout(()=>{ addMsg(reply(val), false); }, 300);
-}
-document.getElementById('ktbk-send').onclick = sendMsg;
-document.getElementById('ktbk-input').onkeydown = (e)=>{ if(e.key==='Enter') sendMsg(); };
-document.getElementById('ktbk-btn').onclick = ()=>{ const b=document.getElementById('ktbk-box'); b.style.display = b.style.display==='flex'?'none':'flex'; };
-document.getElementById('ktbk-x').onclick = ()=>{ document.getElementById('ktbk-box').style.display='none'; };
- function toggleAIChat(){ var w=document.getElementById('ai-chat-window'); if(w){ w.style.display = w.style.display==='flex'?'none':'flex'; } }
-function sendAIMessage(){ var box=document.getElementById('ai-chat-window'); var inp=box?box.querySelector('input'):document.getElementById('ktbk-input'); var v=inp?inp.value.trim():''; if(!v) return; addMsg(v,true); if(inp) inp.value=''; setTimeout(()=>{ addMsg('تمام، وصلتني: '+v,false); },300); }                                                 
 </script>
- <style>
+<style>
 #rate-box{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.1);margin:20px auto;max-width:400px;direction:rtl}
 #rate-box h3{margin:0 0 10px;font-size:19px}
 .rate-stars{font-size:35px;cursor:pointer;letter-spacing:5px}
@@ -616,17 +609,15 @@ function sendAIMessage(){ var box=document.getElementById('ai-chat-window'); var
 #rate-input{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-top:10px;outline:none;box-sizing:border-box}
 #rate-send{background:#7c5cff;color:#fff;border:none;padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:bold;margin-top:10px;width:100%}
 </style>
-   <script>
+<script>
 function sendAIMessage(){
   var box = document.getElementById('ai-chat-window');
   if(!box) return;
-  // خلي الشات فوق كل حاجة وثابت
   box.style.position = 'fixed';
   box.style.bottom = '80px';
   box.style.right = '20px';
   box.style.zIndex = '9999';
   box.style.display = 'block';
-
   var inp = box.querySelector('input');
   if(!inp) return;
   var v = inp.value.trim();
@@ -635,19 +626,17 @@ function sendAIMessage(){
   msgs.innerHTML += '<div style="text-align:left;background:#dcf8c6;padding:8px;border-radius:10px;margin:5px">'+v+'</div>';
   inp.value = '';
   msgs.scrollTop = msgs.scrollHeight;
-
-  // الرد الحقيقي على حسب السؤال
   var reply = 'تمام، فهمت سؤالك. جرب تدوس على زرار من اللي فوق عشان أجاوبك بسرعة.';
   if(v.includes('اختبار')) reply = 'تمام! يلا اختبار سريع: ما هي عاصمة مصر؟ أ) القاهرة ب) أسوان ج) الإسكندرية';
   else if(v.includes('اشرح')) reply = 'تمام، هشرحلك ببساطة: الدرس بيتكلم عن أهم الأماكن السياحية في مصر، زي الأهرامات ومعبد الكرنك.';
   else if(v.includes('ترجم')) reply = 'Pyramids = الأهرامات. Temple = معبد. Tourist = سائح.';
   else if(v.includes('لخص')) reply = 'ملخص سريع: مصر فيها آثار كتير، وأشهرها الأهرامات ومعبد الكرنك، وبييجي ليها سياح من كل العالم.';
-
   setTimeout(function(){
     msgs.innerHTML += '<div style="background:#fff;padding:8px;border-radius:10px;margin:5px">'+reply+'</div>';
     msgs.scrollTop = msgs.scrollHeight;
   }, 600);
 }
+
 function quickAsk(t){
   var box = document.getElementById('ai-chat-window');
   if(!box) return;
@@ -656,7 +645,8 @@ function quickAsk(t){
   inp.value = t;
   inp.focus();
   sendAIMessage();
- // توصيل زرار ارسال
+}
+
 setTimeout(function(){
   var box = document.getElementById('ai-chat-window');
   if(!box) return;
@@ -666,7 +656,6 @@ setTimeout(function(){
       b.onclick = function(){ sendAIMessage(); };
     }
   });
-  // خلي زرار Enter يشتغل كمان
   var inp = box.querySelector('input');
   if(inp){
     inp.onkeydown = function(e){
@@ -674,7 +663,7 @@ setTimeout(function(){
     };
   }
 }, 500);
- // حل نهائي - اسمع أي دوسة في الصفحة كلها
+
 document.addEventListener('click', function(e){
   var t = e.target.textContent || '';
   if(t.includes('إرسال') || t.includes('ارسال')){
@@ -686,25 +675,21 @@ document.addEventListener('click', function(e){
 var sendBtn = document.getElementById('ktbk-send');
 var inputBox = document.getElementById('ktbk-input');
 var msgBox = document.getElementById('ktbk-msg');
-
 function sendKTBK(){
   var v = inputBox.value.trim();
   if(!v) return;
   msgBox.innerHTML += '<div style="text-align:left;background:#dcf8c6;padding:8px;border-radius:10px;margin:5px">'+v+'</div>';
   inputBox.value = '';
   msgBox.scrollTop = msgBox.scrollHeight;
-
   var reply = 'تمام فهمت، جرب تدوس على زرار من اللي فوق.';
   if(v.includes('اختبار')) reply = 'يلا اختبار سريع: ما هي عاصمة مصر؟ أ) القاهرة ب) أسوان ج) الإسكندرية';
   else if(v.includes('اشرح')) reply = 'هشرحلك ببساطة: الدرس بيتكلم عن أهم الأماكن السياحية في مصر زي الأهرامات.';
   else if(v.includes('ترجم')) reply = 'Pyramids = الأهرامات. Temple = معبد.';
-
   setTimeout(function(){
     msgBox.innerHTML += '<div style="background:#fff;padding:8px;border-radius:10px;margin:5px">'+reply+'</div>';
     msgBox.scrollTop = msgBox.scrollHeight;
   }, 500);
 }
-
 if(sendBtn){
   sendBtn.onclick = function(e){ e.preventDefault(); sendKTBK(); };
 }
