@@ -635,15 +635,29 @@ function sendAIMessage(){
   inp.value = '';
   var q = val.toLowerCase();
   var r = '';
-  if(q.includes('سلام') || q.includes('اهلا') || q.includes('ازيك')) r = 'أهلا بيك! 😊 أنا مساعد كتبك معايا، اسألني عن أي كتاب أو واجب وأنا أساعدك.';
-  else if(q.includes('كتاب') || q.includes('ترشيح') || q.includes('اقرأ') || q.includes('اقرا')) r = 'أرشحلك: 1- العادات الذرية، 2- الأب الغني والأب الفقير، 3- فن اللامبالاة. قولي انت في سنة كام وأرشحلك كتب المنهج بتاعتك.';
-  else if(q.includes('واجب') || q.includes('حل') || q.includes('مسألة') || q.includes('رياضيات') || q.includes('ماث')) r = 'ابعتلي المسألة بالظبط، وأنا هشرحهالك خطوة خطوة. لو مسألة رياضة، اكتب الأرقام وأنا أحلها معاك.';
-  else if(q.includes('عربي')) r = 'العربي سهل! عايز شرح نحو ولا نصوص ولا تعبير؟ قولي الدرس وأنا أشرحهولك.';
-  else if(q.includes('انجليزي') || q.includes('english')) r = 'عايز ترجمة ولا شرح جرامر؟ اكتب الجملة بالإنجليزي وأنا أترجمهالك وأشرحها.';
-  else if(q.includes('علوم') || q.includes('science')) r = 'العلوم جميلة! اسألني عن أي درس، مثلا الجهاز الهضمي أو الطاقة، وأنا أشرحهولك ببساطة.';
-  else if(q.includes('شكرا') || q.includes('ممتاز')) r = 'العفو! ❤️ لو احتجت أي كتاب، قولي وانا أجيبهولك من المكتبة.';
-  else if(q.includes('بتعمل ايه') || q.includes('بتعمل إيه')) r = 'أنا هنا عشان أساعدك في المذاكرة والكتب، اسألني أي سؤال!';
-  else r = 'فهمتك، بس وضحلي أكتر؟ عايز كتاب؟ ولا شرح درس؟ ولا حل واجب؟ اكتبلي السؤال كامل وأنا معاك.';
+
+  // 1. لو بيسأل على كتاب، دور في الموقع
+  if(q.includes('كتاب') || q.includes('عايز') || q.includes('كونكت') || q.includes('معاصر') || q.includes('تقييمات')){
+    var cards = document.querySelectorAll('div, li, a');
+    var found = [];
+    for(var i=0; i<cards.length; i++){
+      var txt = cards[i].innerText || '';
+      if(txt.length > 5 && txt.length < 80 && txt.includes('كتاب')){
+        // شوف لو الكتاب ده شبه اللي طلبه
+        if(q.includes('كونكت') && txt.includes('كونكت')) found.push(txt);
+        else if(q.includes('معاصر') && txt.includes('المعاصر')) found.push(txt);
+        else if(q.includes('تالتة') && txt.includes('الثالث')) found.push(txt);
+      }
+      if(found.length >= 3) break;
+    }
+    if(found.length) r = 'لقيتلك دول في المكتبة: <br> - ' + found.join('<br> - ') + '<br> دوس على زرار تحميل جنب الكتاب اللي يعجبك.';
+    else r = 'عايز كتاب إيه بالظبط؟ قولي اسمه وسنة كام، مثلا: كتاب المعاصر كونكت سنة تالتة ابتدائي.';
+  }
+  else if(q.includes('سلام') || q.includes('اهلا') || q.includes('ازيك')) r = 'أهلا بيك يا بطل! 😊 اسألني عن أي كتاب أو واجب وأنا أساعدك.';
+  else if(q.includes('واجب') || q.includes('حل') || q.includes('مسألة')) r = 'ابعتلي المسألة بالظبط، اكتب الأرقام وأنا هشرحهالك خطوة خطوة. انت في سنة كام؟';
+  else if(q.includes('شكرا')) r = 'العفو يا بطل! ❤️ لو احتجت كتاب تاني قولي.';
+  else r = 'فهمتك، بس وضحلي أكتر؟ عايز كتاب؟ ولا شرح درس؟ اكتبلي كده: عايز كتاب المعاصر كونكت سنة تالتة.';
+
   setTimeout(function(){ addAIMsg(r, false); }, 400);
 }
 </script>
