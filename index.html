@@ -575,7 +575,6 @@ function linkBtn(text, url){ return `<a class="ktbk-link" href="${url}" target="
 function reply(q){
   let qq = q.toLowerCase();
   if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام')) return 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / اشترك / عباقرة / ذكاء / دعم / طلب كتاب';
-  if(qq.includes('اشترك')) return '🔴 اشترك في قناة كتبك معايا وفعّل الجرس 🔔' + linkBtn('اشترك في القناة', LINKS.youtube_sub);
   if(qq.includes('اشعار') || qq.includes('تنبيه')) return '🔔 عشان توصلك إشعارات الموقع، دوس على زرار (اشترك في إشعارات الموقع) اللي تحت، وبعدها دوس سماح ✅';
   if(qq.includes('التزام')) return '📝 فورم الالتزام 👇' + linkBtn('ادخل فورم الالتزام', LINKS.eltzam);
   if(qq.includes('عباقرة') || qq.includes('عبقري') || qq.includes('تحدي')) return '🧠🔥 <b>تحدي العباقرة</b><br>السؤال عليه 10 درجات، واللي يحله ياخد شهادة "عبقري كتبك معايا" باسمه' + linkBtn('ادخل تحدي العباقرة', LINKS.abakira);
@@ -592,7 +591,7 @@ function reply(q){
   if(qq.includes('دعم')) return '💬 بوت الدعم الفني:' + linkBtn('افتح بوت الدعم', LINKS.support);
   if(qq.includes('طلب') || qq.includes('كتاب') || qq.includes('بوت')) return '📚 بوت طلب الكتب:' + linkBtn('افتح بوت طلب الكتب', LINKS.request);
   if(qq.includes('موقع')) return '🌐 موقعنا:' + linkBtn('افتح الموقع', LINKS.site);
-  return '💙 اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / اشترك / عباقرة / ذكاء';
+ return '💙 اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء';
 }
 function addMsg(html, isUser){
   const msgsBox = document.getElementById('ktbk-msgs');
