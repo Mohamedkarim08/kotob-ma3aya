@@ -617,22 +617,17 @@ document.getElementById('ktbk-btn').onclick = function(){
 };
 document.getElementById('ktbk-x').onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
 function addAIMsg(html, isUser){
-  var boxEl = document.getElementById('ktb-box');
-  if(!boxEl) return;
-  var box = boxEl.querySelector('[class*="msg"], [class*="body"], [class*="chat"]');
-  if(!box && boxEl.children.length > 1) box = boxEl.children[1];
-  if(!box) box = boxEl;
+  var box = document.getElementById('aiChatBody');
+  if(!box) return;
   var d = document.createElement('div');
-  d.className = isUser ? 'ai-m ai-u' : 'ai-m ai-b';
+  d.className = isUser ? 'ai-msg user' : 'ai-msg bot';
+  d.style.cssText = 'margin:6px 0;padding:8px 10px;border-radius:10px;background:' + (isUser ? '#DCF8C6' : '#fff') + ';text-align:right';
   if(isUser){ d.textContent = html; } else { d.innerHTML = html; }
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
-  return d;
 }
 function sendAIMessage(){
-  var boxEl = document.getElementById('ktb-box');
-  if(!boxEl) return;
-  var inp = boxEl.querySelector('input');
+  var inp = document.getElementById('aiUserInput');
   if(!inp) return;
   var val = inp.value.trim();
   if(!val) return;
@@ -640,24 +635,17 @@ function sendAIMessage(){
   inp.value = '';
   setTimeout(function(){
     var r = 'تمام، فهمت سؤالك.';
-    var v = val;
-    if(v.includes('كتاب') || v.includes('ترشيح')) r = 'أرشحلك كتاب: العادات الذرية، كتاب ممتاز للبداية.';
+    if(val.includes('كتاب') || val.includes('ترشيح')) r = 'أرشحلك كتاب: العادات الذرية، كتاب ممتاز للبداية.';
     addAIMsg(r, false);
   }, 400);
 }
-(function(){
-  var boxEl = document.getElementById('ktb-box');
-  if(!boxEl) return;
- var btns = boxEl.querySelectorAll('button');
-var btn = null;
-for(var i=0; i<btns.length; i++){
-  if(btns[i].textContent.indexOf('إرسال') !== -1){ btn = btns[i]; break; }
+function toggleRecord(){
+  alert('المايك مش متفعل دلوقتي، اكتب سؤالك كتابة.');
 }
-if(!btn && btns.length) btn = btns[btns.length-1];
-  var inp = boxEl.querySelector('input');
-  if(btn) btn.onclick = function(e){ e.preventDefault(); sendAIMessage(); };
-  if(inp) inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendAIMessage(); } };
-})();
+function quickAsk(t){
+  var inp = document.getElementById('aiUserInput');
+  if(inp){ inp.value = t; sendAIMessage(); }
+}
 </script>
 </body>
 </html>
