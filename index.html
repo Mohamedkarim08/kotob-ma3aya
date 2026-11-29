@@ -616,38 +616,43 @@ document.getElementById('ktbk-btn').onclick = function(){
   b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
 };
 document.getElementById('ktbk-x').onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
- function addAIMsg(html, isUser){
-  const box = document.getElementById('ai-messages');
-  const d = document.createElement('div');
-  d.className = 'ai-m ' + (isUser ? 'ai-u' : 'ai-b');
+function addAIMsg(html, isUser){
+  var boxEl = document.getElementById('ktb-box');
+  if(!boxEl) return;
+  var box = boxEl.querySelector('[class*="msg"], [class*="body"], [class*="chat"]');
+  if(!box && boxEl.children.length > 1) box = boxEl.children[1];
+  if(!box) box = boxEl;
+  var d = document.createElement('div');
+  d.className = isUser ? 'ai-m ai-u' : 'ai-m ai-b';
   if(isUser){ d.textContent = html; } else { d.innerHTML = html; }
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
   return d;
 }
 function sendAIMessage(){
-  const inp = document.getElementById('ai-input');
+  var boxEl = document.getElementById('ktb-box');
+  if(!boxEl) return;
+  var inp = boxEl.querySelector('input');
   if(!inp) return;
-  const val = inp.value.trim();
+  var val = inp.value.trim();
   if(!val) return;
   addAIMsg(val, true);
   inp.value = '';
-  setTimeout(()=>{
-    let r = 'تمام، فهمتك ✅<br>اكتبلي المسألة أو الدرس اللي عايز شرحه، وأنا هشرحهولك خطوة بخطوة.';
-    if(val.includes('مسألة') || val.includes('حل')) r = 'ابعتلي المسألة كاملة بالأرقام، وأنا هحلهالك خطوة بخطوة ✅';
-    if(val.includes('اشرح')) r = 'تمام، ابعتلي اسم الدرس، وأنا هشرحهولك بطريقة سهلة ✅';
+  setTimeout(function(){
+    var r = 'تمام، فهمت سؤالك.';
+    var v = val;
+    if(v.includes('كتاب') || v.includes('ترشيح')) r = 'أرشحلك كتاب: العادات الذرية، كتاب ممتاز للبداية.';
     addAIMsg(r, false);
   }, 400);
 }
-function quickAsk(t){
-  const inp = document.getElementById('ai-input');
-  inp.value = t;
-  sendAIMessage();
-}
-var aiSendBtn = document.querySelector('.ai-send');
-if(aiSendBtn){ aiSendBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendAIMessage(); }; }
-var aiInp = document.getElementById('ai-input');
-if(aiInp){ aiInp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendAIMessage(); } }; }
+(function(){
+  var boxEl = document.getElementById('ktb-box');
+  if(!boxEl) return;
+  var btn = boxEl.querySelector('button');
+  var inp = boxEl.querySelector('input');
+  if(btn) btn.onclick = function(e){ e.preventDefault(); sendAIMessage(); };
+  if(inp) inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendAIMessage(); } };
+})();
 </script>
 </body>
 </html>
