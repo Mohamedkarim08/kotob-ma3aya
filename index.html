@@ -669,7 +669,7 @@ function sendAIMessage(){
   addAIMsg(val, true);
   inp.value = '';
   addAIMsg('ثانية واحدة بفكر... 🤔', false);
-  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + GEMINI_KEY, {
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + GEMINI_KEY, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: "انت مساعد ذكي لطيف لموقع مكتبة كتب مدرسية، بتتكلم بالعامية المصرية، وبتساعد ولد في المذاكرة والكتب. رد باختصار وببساطة. سؤال الولد هو: " + val }] }] })
