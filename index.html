@@ -741,6 +741,14 @@ function sendAIMessage(){
     addAIMsg('السيرفر مضغوط دلوقتي شوية 😅 جرب تاني كمان دقيقة، أو اكتبلي اسم الكتاب اللي عايزه وانا اجيبهولك من المكتبة على طول.', false);
   });
 }
+ function showAdminForm(){
+  var f = document.getElementById('adminForm');
+  if(f) f.style.display = 'flex';
+}
+function hideAdminForm(){
+  var f = document.getElementById('adminForm');
+  if(f) f.style.display = 'none';
+}
 </script>
 </body>
 </html>
