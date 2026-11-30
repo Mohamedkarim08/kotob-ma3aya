@@ -637,18 +637,34 @@ buildBooks();
 
 function findBooks(text){
   text = text.toLowerCase();
-  return books.filter(function(b){
+  var filtered = books.filter(function(b){
     var n = b.name.toLowerCase();
-    if(text.includes('معاصر') && n.includes('معاصر')) return true;
-    if(text.includes('اضواء') && n.includes('اضواء')) return true;
-    if(text.includes('كونكت') && n.includes('كونكت')) return true;
-    if(text.includes('دراسات') && n.includes('دراسات')) return true;
-    if(text.includes('علوم') && n.includes('علوم')) return true;
-    if(text.includes('رياضيات') && n.includes('رياضيات')) return true;
-    if(text.includes('عربي') && n.includes('عربي')) return true;
-    if(text.includes('انجليزي') && n.includes('انجليزي')) return true;
-    if(text.includes('تقييمات') && n.includes('تقييمات')) return true;
-    return false;
+    var match = false;
+    if(text.includes('معاصر') && n.includes('معاصر')) match = true;
+    if(text.includes('اضواء') && n.includes('اضواء')) match = true;
+    if(text.includes('كونكت') && n.includes('كونكت')) match = true;
+    if(text.includes('دراسات') && n.includes('دراسات')) match = true;
+    if(text.includes('علوم') && n.includes('علوم')) match = true;
+    if(text.includes('رياضيات') && n.includes('رياضيات')) match = true;
+    if(text.includes('ساينس') && n.includes('ساينس')) match = true;
+    if(text.includes('ماث') && n.includes('ماث')) match = true;
+    return match;
+  });
+
+  // لو قال الصف، فلتر بيه
+  if(text.includes('تانية') || text.includes('ثانية')) filtered = filtered.filter(b => b.name.includes('تانية') || b.name.includes('ثانية') || b.name.includes('الثاني'));
+  if(text.includes('اولى') || text.includes('أولى')) filtered = filtered.filter(b => b.name.includes('اولى') || b.name.includes('أولى'));
+  if(text.includes('تالتة') || text.includes('ثالثة')) filtered = filtered.filter(b => b.name.includes('تالتة') || b.name.includes('ثالثة'));
+  if(text.includes('رابعة')) filtered = filtered.filter(b => b.name.includes('رابعة'));
+  if(text.includes('خامسة')) filtered = filtered.filter(b => b.name.includes('خامسة'));
+  if(text.includes('سادسة')) filtered = filtered.filter(b => b.name.includes('سادسة'));
+  if(text.includes('اعدادي') || text.includes('إعدادي')) filtered = filtered.filter(b => b.name.includes('اعدادي') || b.name.includes('إعدادي'));
+  if(text.includes('ابتدائي')) filtered = filtered.filter(b => b.name.includes('ابتدائي'));
+  if(text.includes('ثانوي')) filtered = filtered.filter(b => b.name.includes('ثانوي'));
+
+  return filtered.length ? filtered : books.filter(b => {
+    var n = b.name.toLowerCase();
+    return (text.includes('معاصر') && n.includes('معاصر')) || (text.includes('ساينس') && n.includes('ساينس'));
   });
 }
 
