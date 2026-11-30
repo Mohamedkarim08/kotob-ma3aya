@@ -555,7 +555,7 @@ const LINKS = {
 function linkBtn(text, url){ return `<a class="ktbk-link" href="${url}" target="_blank">${text} 🔗</a>`; }
 function reply(q){
   let qq = q.toLowerCase();
- if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام')) return 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب';
+  if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام')) return 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب';
   if(qq.includes('التزام')) return '📝 فورم الالتزام 👇' + linkBtn('ادخل فورم الالتزام', LINKS.eltzam);
   if(qq.includes('عباقرة') || qq.includes('عبقري') || qq.includes('تحدي')) return '🧠🔥 <b>تحدي العباقرة</b><br>السؤال عليه 10 درجات، واللي يحله ياخد شهادة "عبقري كتبك معايا" باسمه' + linkBtn('ادخل تحدي العباقرة', LINKS.abakira);
   if(qq.includes('رابعة') || qq.includes('ابتدائي')) return '🧠 <b>اختبار ذكاء - رابعة ابتدائي</b><br>5 أسئلة، اللي يجيب 5/5 ياخد شهادة' + linkBtn('ادخل اختبار رابعة ابتدائي', LINKS.zaka2_4);
@@ -571,7 +571,7 @@ function reply(q){
   if(qq.includes('دعم')) return '💬 بوت الدعم الفني:' + linkBtn('افتح بوت الدعم', LINKS.support);
   if(qq.includes('طلب') || qq.includes('كتاب') || qq.includes('بوت')) return '📚 بوت طلب الكتب:' + linkBtn('افتح بوت طلب الكتب', LINKS.request);
   if(qq.includes('موقع')) return '🌐 موقعنا:' + linkBtn('افتح الموقع', LINKS.site);
- return '💙 اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء';
+  return '💙 اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء';
 }
 function addMsg(html, isUser){
   const msgsBox = document.getElementById('ktbk-msgs');
@@ -597,6 +597,38 @@ document.getElementById('ktbk-btn').onclick = function(){
   b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
 };
 document.getElementById('ktbk-x').onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
+
+// ===== بوت الواجب / الكتب - نسخة واحدة بس =====
+var books = [];
+var pendingBooks = [];
+
+function buildBooks(){
+  books = [];
+  document.querySelectorAll('.book-item').forEach(function(card){
+    var nameEl = card.querySelector('.book-name');
+    var a = card.querySelector('a');
+    if(nameEl && a) books.push({ name: nameEl.innerText.trim(), link: a.href });
+  });
+}
+buildBooks();
+
+function findBooks(text){
+  text = text.toLowerCase();
+  return books.filter(function(b){
+    var n = b.name.toLowerCase();
+    if(text.includes('معاصر') && n.includes('معاصر')) return true;
+    if(text.includes('اضواء') && n.includes('اضواء')) return true;
+    if(text.includes('كونكت') && n.includes('كونكت')) return true;
+    if(text.includes('دراسات') && n.includes('دراسات')) return true;
+    if(text.includes('علوم') && n.includes('علوم')) return true;
+    if(text.includes('رياضيات') && n.includes('رياضيات')) return true;
+    if(text.includes('عربي') && n.includes('عربي')) return true;
+    if(text.includes('انجليزي') && n.includes('انجليزي')) return true;
+    if(text.includes('تقييمات') && n.includes('تقييمات')) return true;
+    return false;
+  });
+}
+
 function addAIMsg(html, isUser){
   var box = document.getElementById('aiChatBody');
   if(!box) return;
@@ -606,49 +638,6 @@ function addAIMsg(html, isUser){
   if(isUser){ d.textContent = html; } else { d.innerHTML = html; }
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
-}
-function sendAIMessage(){
-  var inp = document.getElementById('aiUserInput');
-  if(!inp) return;
-  var val = inp.value.trim();
-  if(!val) return;
-  addAIMsg(val, true);
-  inp.value = '';
-  var q = val.toLowerCase();
-  var r = '';
-
-  // 1. لو بيسأل على كتاب، دور في الموقع
-  if(q.includes('كتاب') || q.includes('عايز') || q.includes('كونكت') || q.includes('معاصر') || q.includes('تقييمات')){
-    var cards = document.querySelectorAll('div, li, a');
-    var found = [];
-    for(var i=0; i<cards.length; i++){
-      var txt = cards[i].innerText || '';
-      if(txt.length > 5 && txt.length < 80 && txt.includes('كتاب')){
-        // شوف لو الكتاب ده شبه اللي طلبه
-        if(q.includes('كونكت') && txt.includes('كونكت')) found.push(txt);
-        else if(q.includes('معاصر') && txt.includes('المعاصر')) found.push(txt);
-        else if(q.includes('تالتة') && txt.includes('الثالث')) found.push(txt);
-      }
-      if(found.length >= 3) break;
-    }
-    if(found.length) r = 'لقيتلك دول في المكتبة: <br> - ' + found.join('<br> - ') + '<br> دوس على زرار تحميل جنب الكتاب اللي يعجبك.';
-    else r = 'عايز كتاب إيه بالظبط؟ قولي اسمه وسنة كام، مثلا: كتاب المعاصر كونكت سنة تالتة ابتدائي.';
-  }
-  else if(q.includes('سلام') || q.includes('اهلا') || q.includes('ازيك')) r = 'أهلا بيك يا بطل! 😊 اسألني عن أي كتاب أو واجب وأنا أساعدك.';
-  else if(q.includes('واجب') || q.includes('حل') || q.includes('مسألة')) r = 'ابعتلي المسألة بالظبط، اكتب الأرقام وأنا هشرحهالك خطوة خطوة. انت في سنة كام؟';
-  else if(q.includes('شكرا')) r = 'العفو يا بطل! ❤️ لو احتجت كتاب تاني قولي.';
-  else r = 'فهمتك، بس وضحلي أكتر؟ عايز كتاب؟ ولا شرح درس؟ اكتبلي كده: عايز كتاب المعاصر كونكت سنة تالتة.';
-
-  setTimeout(function(){ addAIMsg(r, false); }, 400);
-}
-function findBook(text){
-  text = text.toLowerCase();
-  for(var i=0; i<books.length; i++){
-    if(text.includes(books[i].name.toLowerCase())){
-      return 'لقيته 😍<br><b>' + books[i].name + '</b><br><a href="' + books[i].link + '" target="_blank">📖 اضغط هنا لتحميل الكتاب</a>';
-    }
-  }
-  return null;
 }
 
 function localBotReply(text){
@@ -665,18 +654,36 @@ function sendAIMessage(){
   if(!val) return;
   addAIMsg(val, true);
   inp.value = '';
-  addAIMsg('ثانية واحدة بفكر... 🤔', false);
 
-  // 1. يدور في الكتب الاول
-  var found = findBook(val);
-  var box = document.getElementById('aiChatBody');
-  if(found){
-    if(box.lastChild) box.removeChild(box.lastChild);
-    addAIMsg(found, false);
+  // لو بيرد برقم بعد ما سألناه انهي صف
+  if(pendingBooks.length > 0 && !isNaN(parseInt(val))){
+    var chosen = pendingBooks[parseInt(val)-1];
+    if(chosen){
+      pendingBooks = [];
+      addAIMsg('تمام اخترت ليك 😍<br><b>' + chosen.name + '</b><br><a href="' + chosen.link + '" target="_blank">📖 اضغط هنا لتحميل الكتاب</a>', false);
+      return;
+    }
+  }
+
+  // 1. يدور في الكتب الاول - بياخد اللينك من الكارت نفسه
+  buildBooks();
+  var matches = findBooks(val);
+  if(matches.length === 1){
+    addAIMsg('لقيته ليك 😍<br><b>' + matches[0].name + '</b><br><a href="' + matches[0].link + '" target="_blank">📖 اضغط هنا لتحميل الكتاب</a>', false);
+    return;
+  }
+  if(matches.length > 1){
+    pendingBooks = matches;
+    var msg = 'لقيت كذا كتاب بالاسم ده، انهي صف فيهم؟ 🤔<br>';
+    matches.forEach(function(b, idx){ msg += '<br>' + (idx+1) + '. ' + b.name; });
+    msg += '<br><br>اكتب رقم الكتاب';
+    addAIMsg(msg, false);
     return;
   }
 
-  // 2. لو ملقاش، يكلم Pollinations - من غير مفتاح
+  // 2. لو ملقاش كتاب، يكلم Pollinations
+  addAIMsg('ثانية واحدة بفكر... 🤔', false);
+  var box = document.getElementById('aiChatBody');
   fetch('https://text.pollinations.ai/' + encodeURIComponent('انت بوت موقع كتب معايا، رد بالعامية المصرية وباختصار: ' + val))
   .then(r => r.text())
   .then(reply => {
