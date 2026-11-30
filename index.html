@@ -602,12 +602,35 @@ document.getElementById('ktbk-x').onclick = function(){ document.getElementById(
 var books = [];
 var pendingBooks = [];
 
+function getGradeForCard(card){
+  // 1. دور على أقرب قسم فيه عنوان
+  var parent = card.closest('section, div');
+  for(var i=0; i<5 && parent; i++){
+    var h = parent.querySelector('h2, h3, h4, .grade-title, .section-title');
+    if(h && h.innerText.trim().length > 2 && h.innerText.trim().length < 40){
+      return h.innerText.trim();
+    }
+    parent = parent.parentElement;
+  }
+  // 2. لو ملقاش، دور على العنوان اللي قبل الكارت على طول
+  var prev = card.previousElementSibling;
+  if(prev) return prev.innerText.trim();
+  return '';
+}
+
 function buildBooks(){
   books = [];
   document.querySelectorAll('.book-item').forEach(function(card){
     var nameEl = card.querySelector('.book-name');
     var a = card.querySelector('a');
-    if(nameEl && a) books.push({ name: nameEl.innerText.trim(), link: a.href });
+    if(nameEl && a){
+      var grade = getGradeForCard(card);
+      var fullName = nameEl.innerText.trim();
+      if(grade && !fullName.includes(grade)){
+        fullName = fullName + ' - ' + grade;
+      }
+      books.push({ name: fullName, link: a.href, grade: grade });
+    }
   });
 }
 buildBooks();
