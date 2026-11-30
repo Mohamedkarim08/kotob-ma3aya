@@ -465,9 +465,9 @@ function toggleAIChat(){ var w=document.getElementById('ai-chat-window'); if(w){
 </body>
 
 <div id="ai-chat-window">
-    <div class="ai-chat-header"><span>🤖 مساعد كتبك معايا - حل الواجب</span><button onclick="toggleAIChat()">✕</button></div>
+    <div class="ai-chat-header"><span>🤖 مساعد كتبك معايا - حل الواجب</span><button type="button" onclick="toggleAIChat()">✕</button></div>
     <div style="padding: 8px 12px; background: #ECE5DD; text-align: center; border-bottom: 1px solid #d9d9d9;">
-        <button onclick="showAdminForm()" style="background-color: #075E54; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;">👤 تحويل إلى المسؤول</button>
+        <button type="button" onclick="showAdminForm()" style="background-color: #075E54; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;">👤 تحويل إلى المسؤول</button>
     </div>
     <div id="adminForm" style="display: none; padding: 12px; background-color: #ffffff; flex-direction: column; gap: 8px; border-bottom: 1px solid #e2e8f0;">
         <h4 style="color: #075E54; margin-bottom: 2px; font-size: 13px; text-align: right;">📝 اكتب طلبك أو مشكلتك للمسؤول:</h4>
@@ -475,8 +475,8 @@ function toggleAIChat(){ var w=document.getElementById('ai-chat-window'); if(w){
         <input type="text" id="senderContact" placeholder="يوزر تليجرام أو رقم الموبايل" style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; text-align: right;">
         <textarea id="senderMsg" placeholder="اكتب تفاصيل مشكلتك هنا..." rows="2" style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; resize: none; text-align: right;"></textarea>
         <div style="display: flex; gap: 5px;">
-            <button onclick="sendToTelegram()" style="flex: 1; background-color: #25D366; color: white; border: none; padding: 7px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">إرسال للمسؤول 🚀</button>
-            <button onclick="hideAdminForm()" style="background-color: #64748b; color: white; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;">إلغاء</button>
+            <button type="button" onclick="sendToTelegram()" style="flex: 1; background-color: #25D366; color: white; border: none; padding: 7px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">إرسال للمسؤول 🚀</button>
+            <button type="button" onclick="hideAdminForm()" style="background-color: #64748b; color: white; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;">إلغاء</button>
         </div>
     </div>
     <div class="ai-chat-body" id="aiChatBody">
