@@ -660,6 +660,23 @@ function sendAIMessage(){
 
   setTimeout(function(){ addAIMsg(r, false); }, 400);
 }
+function findBook(text){
+  text = text.toLowerCase();
+  for(var i=0; i<books.length; i++){
+    if(text.includes(books[i].name.toLowerCase())){
+      return 'لقيته 😍<br><b>' + books[i].name + '</b><br><a href="' + books[i].link + '" target="_blank">📖 اضغط هنا لتحميل الكتاب</a>';
+    }
+  }
+  return null;
+}
+
+function localBotReply(text){
+  text = text.toLowerCase();
+  if(text.includes('اهلا') || text.includes('ازيك')) return 'اهلا بيك في كتب معايا ❤️ تحب ارشحلك كتاب ايه؟';
+  if(text.includes('شكرا')) return 'العفو، نورتنا والله ✨';
+  return 'فهمتك، جرب تسألني عن اسم كتاب معين وانا اجيبلك اللينك بتاعه على طول.';
+}
+
 function sendAIMessage(){
   var inp = document.getElementById('aiUserInput');
   if(!inp) return;
@@ -668,31 +685,26 @@ function sendAIMessage(){
   addAIMsg(val, true);
   inp.value = '';
   addAIMsg('ثانية واحدة بفكر... 🤔', false);
-  var model = document.getElementById('ktbk-model') ? document.getElementById('ktbk-model').value : 'gemini-2.0-flash';
-fetch('https://text.pollinations.ai/' + encodeURIComponent(lastUserText))
-.then(r => r.text())
-.then(reply => {
-  aiChatBody.innerHTML += '<div>البوت: ' + reply + '</div>';
-})
-.catch(e => {
-  aiChatBody.innerHTML += '<div>البوت: ' + localBotReply(lastUserText) + '</div>';
-});
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ contents: [{ parts: [{ text: "انت مساعد ذكي لطيف لموقع مكتبة كتب مدرسية، بتتكلم بالعامية المصرية، وبتساعد ولد في المذاكرة والكتب. رد باختصار وببساطة. سؤال الولد هو: " + val }] }] })
-  })
-  .then(function(res){ return res.json(); })
-  .then(function(data){
-    var box = document.getElementById('aiChatBody');
+
+  // 1. يدور في الكتب الاول
+  var found = findBook(val);
+  var box = document.getElementById('aiChatBody');
+  if(found){
     if(box.lastChild) box.removeChild(box.lastChild);
-    var reply = 'معلش حصل مشكلة، جرب تاني';
-    try { reply = data.candidates[0].content.parts[0].text; } catch(e){}
+    addAIMsg(found, false);
+    return;
+  }
+
+  // 2. لو ملقاش، يكلم Pollinations - من غير مفتاح
+  fetch('https://text.pollinations.ai/' + encodeURIComponent('انت بوت موقع كتب معايا، رد بالعامية المصرية وباختصار: ' + val))
+  .then(r => r.text())
+  .then(reply => {
+    if(box.lastChild) box.removeChild(box.lastChild);
     addAIMsg(reply, false);
   })
-  .catch(function(){
-    var box = document.getElementById('aiChatBody');
+  .catch(e => {
     if(box.lastChild) box.removeChild(box.lastChild);
-    addAIMsg('النت ضعيف، جرب تاني يا بطل.', false);
+    addAIMsg(localBotReply(val), false);
   });
 }
 </script>
