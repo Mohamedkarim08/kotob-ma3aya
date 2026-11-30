@@ -660,7 +660,7 @@ function sendAIMessage(){
 
   setTimeout(function(){ addAIMsg(r, false); }, 400);
 }
- var GEMINI_KEY = "AQ.Ab8RN6Km-6uUgQT0EeJ3xBBllI_bNJY_DmHdvL-F58YwRtx87w"
+ var GEMINI_KEY = "AQ.Ab8RN6KKPJ9O4A8H5rYHcn-kZXbp3ZaxcMhZYfkDbPmLugPdEQ"
 function sendAIMessage(){
   var inp = document.getElementById('aiUserInput');
   if(!inp) return;
@@ -669,7 +669,7 @@ function sendAIMessage(){
   addAIMsg(val, true);
   inp.value = '';
   addAIMsg('ثانية واحدة بفكر... 🤔', false);
-  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + GEMINI_KEY, {
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + GEMINI_KEY, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: "انت مساعد ذكي لطيف لموقع مكتبة كتب مدرسية، بتتكلم بالعامية المصرية، وبتساعد ولد في المذاكرة والكتب. رد باختصار وببساطة. سؤال الولد هو: " + val }] }] })
