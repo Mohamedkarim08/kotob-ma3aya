@@ -747,6 +747,91 @@ function hideAdminForm(){
   var f = document.getElementById('adminForm');
   if(f) f.style.display = 'none';
 }
+ // ===== الميكروفون =====
+var mediaRecorder = null;
+var audioChunks = [];
+var isRecording = false;
+
+function toggleRecord(){
+  var btn = document.getElementById('recordBtn');
+  if(!btn) return;
+
+  // لو شغال تحويل الصوت لكلام - دي أسهل طريقة
+  var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(Speech){
+    if(isRecording){
+      isRecording = false;
+      btn.innerText = '🎤';
+      btn.style.background = '#f0f0f0';
+      return;
+    }
+    var rec = new Speech();
+    rec.lang = 'ar-EG';
+    rec.interimResults = false;
+    rec.onstart = function(){
+      isRecording = true;
+      btn.innerText = '⏹️';
+      btn.style.background = '#ffcccc';
+      addAIMsg('بسمعك... اتكلم 🎤', false);
+    };
+    rec.onresult = function(e){
+      var text = e.results[0][0].transcript;
+      isRecording = false;
+      btn.innerText = '🎤';
+      btn.style.background = '#f0f0f0';
+      var inp = document.getElementById('aiUserInput');
+      if(inp){ inp.value = text; sendAIMessage(); }
+    };
+    rec.onerror = function(){
+      isRecording = false;
+      btn.innerText = '🎤';
+      btn.style.background = '#f0f0f0';
+      addAIMsg('مقدرتش أسمعك 😅 اتأكد إنك سمحت للميكروفون، وجرب تاني.', false);
+    };
+    rec.onend = function(){
+      isRecording = false;
+      btn.innerText = '🎤';
+      btn.style.background = '#f0f0f0';
+    };
+    try{ rec.start(); }catch(err){
+      addAIMsg('المتصفح ده مش بيدعم الميكروفون، جرب من جوجل كروم.', false);
+    }
+    return;
+  }
+
+  // لو المتصفح مفيهوش SpeechRecognition، سجل صوت عادي
+  if(!isRecording){
+    navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(function(stream){
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+      mediaRecorder.ondataavailable = function(e){ audioChunks.push(e.data); };
+      mediaRecorder.onstop = function(){
+        addAIMsg('وصلني الفويس بتاعك ✅ اكتبلي سؤالك كتابة بقى عشان أجاوبك صح، لأن تحويل الفويس لسه مش شغال على كل الموبايلات.', false);
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      btn.innerText = '⏹️';
+      btn.style.background = '#ffcccc';
+      addAIMsg('بسجل... دوس تاني عشان توقف 🎤', false);
+    })
+    .catch(function(){
+      addAIMsg('لازم تدوس Allow للميكروفون من المتصفح عشان أقدر أسمعك 🎤', false);
+    });
+  } else {
+    if(mediaRecorder) mediaRecorder.stop();
+    isRecording = false;
+    btn.innerText = '🎤';
+    btn.style.background = '#f0f0f0';
+  }
+}
+
+function handleFileUpload(input){
+  if(!input.files || !input.files[0]) return;
+  var file = input.files[0];
+  addAIMsg('وصلتني الصورة / الملف: ' + file.name + ' 📎<br>اكتبلي بقى سؤالك عنها إيه؟', false);
+  input.value = '';
+}
 </script>
 </body>
 </html>
