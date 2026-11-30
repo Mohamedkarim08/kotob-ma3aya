@@ -551,6 +551,11 @@ function toggleAIChat(){ var w=document.getElementById('ai-chat-window'); if(w){
 <div id="ktbk-head">روابط كتبك معايا 📚 <span id="ktbk-x" style="cursor:pointer">✖</span></div>
   <div id="ktbk-msgs"></div>
   <div id="ktbk-in">
+   <select id="ktbk-model" style="width:100%;padding:8px;border-radius:10px;margin-bottom:6px;">
+  <option value="gemini-2.0-flash" selected>Gemini 2.0 Flash - الشغال</option>
+  <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+  <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+</select>
     <input id="ktbk-input" placeholder="اكتب رسالتك...">
     <button id="ktbk-send">إرسال</button>
   </div>
