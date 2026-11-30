@@ -675,7 +675,14 @@ function sendAIMessage(){
   inp.value = '';
   addAIMsg('ثانية واحدة بفكر... 🤔', false);
   var model = document.getElementById('ktbk-model') ? document.getElementById('ktbk-model').value : 'gemini-2.0-flash';
-fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + GEMINI_KEY, {
+fetch('https://text.pollinations.ai/' + encodeURIComponent(lastUserText))
+.then(r => r.text())
+.then(reply => {
+  aiChatBody.innerHTML += '<div>البوت: ' + reply + '</div>';
+})
+.catch(e => {
+  aiChatBody.innerHTML += '<div>البوت: ' + localBotReply(lastUserText) + '</div>';
+});
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: "انت مساعد ذكي لطيف لموقع مكتبة كتب مدرسية، بتتكلم بالعامية المصرية، وبتساعد ولد في المذاكرة والكتب. رد باختصار وببساطة. سؤال الولد هو: " + val }] }] })
