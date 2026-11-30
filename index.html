@@ -681,18 +681,25 @@ function sendAIMessage(){
     return;
   }
 
-  // 2. لو ملقاش كتاب، يكلم Pollinations
+    // 2. لو ملقاش كتاب، يكلم Pollinations
   addAIMsg('ثانية واحدة بفكر... 🤔', false);
   var box = document.getElementById('aiChatBody');
-  fetch('https://text.pollinations.ai/' + encodeURIComponent('انت بوت موقع كتب معايا، رد بالعامية المصرية وباختصار: ' + val))
-  .then(r => r.text())
+  fetch('https://text.pollinations.ai/' + encodeURIComponent('انت بوت موقع كتب معايا، رد بالعامية المصرية وباختصار: ' + val), { headers: { 'Accept': 'text/plain' } })
+  .then(function(r){
+    if(!r.ok) throw new Error('server busy');
+    return r.text();
+  })
   .then(reply => {
     if(box.lastChild) box.removeChild(box.lastChild);
-    addAIMsg(reply, false);
+    if(reply.includes('status') && reply.includes('503')){
+      addAIMsg('السيرفر مضغوط دلوقتي شوية 😅 جرب تاني كمان دقيقة، أو اكتبلي اسم الكتاب اللي عايزه وانا اجيبهولك من المكتبة على طول.', false);
+    } else {
+      addAIMsg(reply, false);
+    }
   })
   .catch(e => {
     if(box.lastChild) box.removeChild(box.lastChild);
-    addAIMsg(localBotReply(val), false);
+    addAIMsg('السيرفر مضغوط دلوقتي شوية 😅 جرب تاني كمان دقيقة، أو اكتبلي اسم الكتاب اللي عايزه وانا اجيبهولك من المكتبة على طول.', false);
   });
 }
 </script>
