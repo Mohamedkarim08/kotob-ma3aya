@@ -945,5 +945,156 @@ function handleFileUpload(input){
   w.style.display = (w.style.display === 'flex' || w.style.display === 'block') ? 'none' : 'flex';
 }
 </script>
+   <style>
+/* شاشة الروابط - ستايل واتساب */
+#ktbk-box{
+  position: fixed !important;
+  bottom: 90px !important;
+  left: 15px !important;
+  width: 330px !important;
+  height: 460px !important;
+  max-width: 92vw !important;
+  background: #ECE5DD !important;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 25px rgba(0,0,0,.35) !important;
+  z-index: 99999 !important;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: inherit;
+}
+#ktbk-head{
+  background: #075E54 !important;
+  color: #fff !important;
+  padding: 12px !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+#ktbk-msgs{
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+.ktbk-m{
+  max-width: 85% !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+.ktbk-u{
+  background: #DCF8C6 !important;
+  align-self: flex-start !important;
+  margin-left: auto !important;
+}
+.ktbk-b{
+  background: #fff !important;
+  align-self: flex-start !important;
+}
+#ktbk-in{
+  background: #fff !important;
+  padding: 8px !important;
+  display: flex !important;
+  gap: 6px !important;
+}
+#ktbk-input{
+  flex: 1 !important;
+  border: 1px solid #ddd !important;
+  border-radius: 20px !important;
+  padding: 8px 12px !important;
+  outline: none !important;
+}
+#ktbk-send{
+  background: #25D366 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 20px !important;
+  padding: 8px 16px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+}
+</style>
+   <style>
+/* شاشة حل الواجب - ستايل واتساب */
+#ai-chat-window{
+  position: fixed !important;
+  bottom: 90px !important;
+  right: 15px !important;
+  width: 330px !important;
+  height: 500px !important;
+  max-width: 92vw !important;
+  background: #ECE5DD !important;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 25px rgba(0,0,0,.35) !important;
+  z-index: 99999 !important;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ai-chat-header{
+  background: #075E54 !important;
+  color: #fff !important;
+  padding: 12px !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+.ai-chat-body{
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  background: #ECE5DD !important;
+}
+.ai-msg{
+  max-width: 85% !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+.ai-msg.user{
+  background: #DCF8C6 !important;
+  align-self: flex-start !important;
+  margin-left: auto !important;
+}
+.ai-msg.bot{
+  background: #fff !important;
+  align-self: flex-start !important;
+}
+.ai-chat-footer{
+  background: #fff !important;
+  padding: 8px !important;
+  display: flex !important;
+  gap: 5px !important;
+  align-items: center !important;
+}
+#aiUserInput{
+  flex: 1 !important;
+  border: 1px solid #ddd !important;
+  border-radius: 20px !important;
+  padding: 8px 12px !important;
+  outline: none !important;
+}
+#sendBtn{
+  background: #25D366 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 20px !important;
+  padding: 8px 14px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+}
+</style>
 </body>
 </html>
