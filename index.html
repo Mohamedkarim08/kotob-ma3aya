@@ -879,6 +879,14 @@ function handleFileUpload(input){
   addAIMsg('وصلتني الصورة / الملف: ' + file.name + ' 📎<br>اكتبلي بقى سؤالك عنها إيه؟', false);
   input.value = '';
 }
+ function toggleAIChat(){
+  var w = document.getElementById('ai-chat-window');
+  if(!w) return;
+  // اقفل بوت الروابط لما تفتح ده
+  var k = document.getElementById('ktbk-box');
+  if(k) k.style.display = 'none';
+  w.style.display = (w.style.display === 'flex' || w.style.display === 'block') ? 'none' : 'flex';
+}
 </script>
 </body>
 </html>
