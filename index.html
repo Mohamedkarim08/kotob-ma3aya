@@ -571,8 +571,45 @@ async function sendRate(){
   hideRateForm();
 }
 </script>
+<!-- زرارين البوتات -->
+<style>
+#ai-chat-btn{
+  position: fixed; bottom: 20px; right: 20px;
+  width: 55px; height: 55px; border-radius: 50%;
+  background: #075E54; color: #fff; font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+#ktbk-btn{
+  position: fixed; bottom: 20px; left: 20px !important;
+  width: 55px; height: 55px; border-radius: 50%;
+  background: #2563EB; color: #fff; font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+#ai-chat-window{
+  position: fixed; bottom: 85px; right: 20px;
+  width: 320px; max-width: 92vw; z-index: 9998;
+  display: none; flex-direction: column;
+}
+#ktbk-box{
+  position: fixed; bottom: 85px; left: 20px;
+  z-index: 9998; display: none; flex-direction: column;
+}
+</style>
+
+<div id="ai-chat-btn" onclick="toggleAIChat()">🤖</div>
 <div id="ktbk-btn">💬</div>
 
+<script>
+function toggleAIChat(){
+  var w = document.getElementById('ai-chat-window');
+  if(!w) return;
+  var k = document.getElementById('ktbk-box');
+  if(k) k.style.display = 'none';
+  w.style.display = (w.style.display === 'flex' || w.style.display === 'block') ? 'none' : 'flex';
+}
+</script>
 <div id="ktbk-box">
 <div id="ktbk-head">روابط كتبك معايا 📚 <span id="ktbk-x" style="cursor:pointer">✖</span></div>
   <div id="ktbk-msgs"></div>
