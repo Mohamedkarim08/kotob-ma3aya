@@ -657,7 +657,11 @@ const LINKS = {
 function linkBtn(text, url){ return `<a class="ktbk-link" href="${url}" target="_blank">${text} 🔗</a>`; }
 function reply(q){
   let qq = q.toLowerCase();
-  if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام')) return 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب';
+
+  // رسالة واحدة ثابتة - هي دي اللي هتتبعت على طول
+  const WELCOME = 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب';
+
+  if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام') || qq.includes('بتعمل') || qq.includes('بتقدم') || qq.includes('بتسوي') || qq.includes('ايه ده') || qq.includes('مميزات') || qq.includes('تقدر') || qq.includes('بتفيد')) return WELCOME;
   if(qq.includes('التزام')) return '📝 فورم الالتزام 👇' + linkBtn('ادخل فورم الالتزام', LINKS.eltzam);
   if(qq.includes('عباقرة') || qq.includes('عبقري') || qq.includes('تحدي')) return '🧠🔥 <b>تحدي العباقرة</b><br>السؤال عليه 10 درجات، واللي يحله ياخد شهادة "عبقري كتبك معايا" باسمه' + linkBtn('ادخل تحدي العباقرة', LINKS.abakira);
   if(qq.includes('رابعة') || qq.includes('ابتدائي')) return '🧠 <b>اختبار ذكاء - رابعة ابتدائي</b><br>5 أسئلة، اللي يجيب 5/5 ياخد شهادة' + linkBtn('ادخل اختبار رابعة ابتدائي', LINKS.zaka2_4);
@@ -673,7 +677,7 @@ function reply(q){
   if(qq.includes('دعم')) return '💬 بوت الدعم الفني:' + linkBtn('افتح بوت الدعم', LINKS.support);
   if(qq.includes('طلب') || qq.includes('كتاب') || qq.includes('بوت')) return '📚 بوت طلب الكتب:' + linkBtn('افتح بوت طلب الكتب', LINKS.request);
   if(qq.includes('موقع')) return '🌐 موقعنا:' + linkBtn('افتح الموقع', LINKS.site);
-  return '💙 اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء';
+  return WELCOME;
 }
 function addMsg(html, isUser){
   const msgsBox = document.getElementById('ktbk-msgs');
