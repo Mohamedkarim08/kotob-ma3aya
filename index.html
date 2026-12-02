@@ -1196,5 +1196,29 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 });
 </script>
+   <style>
+/* خلي رسالة الطالب في بوت حل الواجب زي بوت الروابط بالظبط */
+#ai-chat-window .user-msg,
+#ai-chat-window .msg-user,
+#ai-chat-window .user-message,
+#ai-chat-window [class*="user"]{
+  background: #DCF8C6 !important; /* نفس أخضر الواتساب بتاع بوت الروابط */
+  color: #111 !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  opacity: 1 !important;
+}
+
+/* خلي رسالة البوت في الاتنين واضحة */
+#ai-chat-window .bot-msg,
+#ai-chat-window .msg-bot,
+#ai-chat-window .ai-message{
+  background: #fff !important;
+  color: #111 !important;
+  font-size: 14px !important;
+  opacity: 1 !important;
+  border: 1px solid #e5e5e5 !important;
+}
+</style>
 </body>
 </html>
