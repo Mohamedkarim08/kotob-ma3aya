@@ -1115,5 +1115,86 @@ function handleFileUpload(input){
   background: #1da851 !important;
 }
 </style>
+   <script>
+// خلي الكتابة تشتغل على طول من غير ما تدوس على مكان الكتابة
+document.addEventListener('DOMContentLoaded', function(){
+
+  var ktbkBox = document.getElementById('ktbk-box');
+  var ktbkInput = document.getElementById('ktbk-input');
+  var aiBox = document.getElementById('ai-chat-window');
+  var aiInput = document.getElementById('aiUserInput');
+
+  // 1. أول ما تدوس على زرار الشات، ركز على مكان الكتابة على طول
+  document.addEventListener('click', function(e){
+    // زرار الروابط
+    if(e.target.closest('#ktbk-btn') || e.target.closest('[onclick*="ktbk"]')){
+      setTimeout(()=>{ if(ktbkInput) ktbkInput.focus(); }, 100);
+    }
+    // زرار حل الواجب
+    if(e.target.closest('#ai-chat-toggle') || e.target.closest('[onclick*="ai-chat"]') || e.target.closest('#ai-float-btn')){
+      setTimeout(()=>{ if(aiInput) aiInput.focus(); }, 100);
+    }
+  });
+
+  // 2. أهم حتة: لو بتكتب وانت مش محدد مكان الكتابة، اكتب وراك على طول
+  document.addEventListener('keydown', function(e){
+    // لو بيدوس على زرار زي Ctrl / Alt / F5 سيبه
+    if(e.ctrlKey || e.altKey || e.metaKey) return;
+    if(e.key.length !== 1) return; // مش حرف
+
+    // لو شاشة الروابط مفتوحة ومكان الكتابة مش متحدد
+    if(ktbkBox && getComputedStyle(ktbkBox).display !== 'none' && document.activeElement !== ktbkInput){
+      ktbkInput.focus();
+      return; // سيب الحرف يتكتب في مكانه
+    }
+    // لو شاشة حل الواجب مفتوحة
+    if(aiBox && getComputedStyle(aiBox).display !== 'none' && document.activeElement !== aiInput){
+      aiInput.focus();
+      return;
+    }
+  });
+
+  // 3. بعد ما تبعت الرسالة، خليك في مكان الكتابة، متطلعش منه
+  var ktbkSend = document.getElementById('ktbk-send');
+  if(ktbkSend) ktbkSend.addEventListener('click', ()=> setTimeout(()=> ktbkInput.focus(), 50));
+  var aiSend = document.getElementById('sendBtn');
+  if(aiSend) aiSend.addEventListener('click', ()=> setTimeout(()=> aiInput.focus(), 50));
+
+  // Enter يبعت ويفضل في مكان الكتابة
+  if(ktbkInput) ktbkInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') setTimeout(()=> ktbkInput.focus(), 50); });
+  if(aiInput) aiInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') setTimeout(()=> aiInput.focus(), 50); });
+
+});
+</script>
+   <script>
+document.addEventListener('DOMContentLoaded', function(){
+  var ktbkInput = document.getElementById('ktbk-input');
+  var ktbkSend = document.getElementById('ktbk-send');
+  var aiInput = document.getElementById('aiUserInput');
+  var aiSend = document.getElementById('sendBtn');
+
+  // شات الروابط: Enter يبعت
+  if(ktbkInput){
+    ktbkInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        if(ktbkSend) ktbkSend.click();
+        setTimeout(()=> ktbkInput.focus(), 50);
+      }
+    });
+  }
+
+  // شات حل الواجب: Enter يبعت
+  if(aiInput){
+    aiInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        if(aiSend) aiSend.click();
+        setTimeout(()=> aiInput.focus(), 50);
+      }
+    });
+  }
+});
+</script>
 </body>
 </html>
