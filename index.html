@@ -1200,28 +1200,39 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 });
 </script>
-   <style>
-/* خلي رسالة الطالب في بوت حل الواجب زي بوت الروابط بالظبط */
+  <style>
+/* === توحيد درجة رسالة الطالب في الاتنين - نفس اللون بالمللي === */
+.ktbk-u,
+#ktbk-msgs .ktbk-u,
 #ai-chat-window .user-msg,
 #ai-chat-window .msg-user,
 #ai-chat-window .user-message,
-#ai-chat-window [class*="user"]{
-  background: #DCF8C6 !important; /* نفس أخضر الواتساب بتاع بوت الروابط */
-  color: #111 !important;
-  font-weight: 600 !important;
+#ai-chat-window div[class*="user"] {
+  background: #DCF8C6 !important;
+  color: #111111 !important;
   font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
   opacity: 1 !important;
+  box-shadow: none !important;
 }
 
-/* خلي رسالة البوت في الاتنين واضحة */
+/* === توحيد درجة رسالة البوت في الاتنين === */
+.ktbk-b,
+#ktbk-msgs .ktbk-b,
 #ai-chat-window .bot-msg,
 #ai-chat-window .msg-bot,
-#ai-chat-window .ai-message{
-  background: #fff !important;
-  color: #111 !important;
+#ai-chat-window .ai-message,
+#ai-chat-window div[class*="bot"] {
+  background: #FFFFFF !important;
+  color: #111111 !important;
   font-size: 14px !important;
+  font-weight: 400 !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid #E5E5E5 !important;
   opacity: 1 !important;
-  border: 1px solid #e5e5e5 !important;
 }
 </style>
    <script>
