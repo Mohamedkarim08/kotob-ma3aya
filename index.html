@@ -1239,31 +1239,5 @@ function hideAdminForm(){
   if(admin) admin.style.display = 'none';
 }
 </script>
-<script>
-// منع سرقة الفوكس من خانة الواجب
-document.addEventListener('DOMContentLoaded', function(){
-  var aiInput = document.getElementById('aiUserInput');
-  if(!aiInput) return;
-
-  // لو بتكتب في التقييم أو المسؤول، متروحش للواجب
-  aiInput.addEventListener('focus', function(e){
-    var active = document.activeElement;
-    if(active && (active.closest('#rateForm') || active.closest('#adminForm'))){
-      e.preventDefault();
-      active.focus();
-    }
-  });
-
-  // اقتل أي فوكس تلقائي على الواجب
-  var _focus = aiInput.focus.bind(aiInput);
-  aiInput.focus = function(){
-    var active = document.activeElement;
-    if(active && (active.id === 'rName' || active.id === 'rMsg' || active.id === 'senderName' || active.id === 'senderMsg')){
-      return; // متسرقش الكتابة
-    }
-    return _focus();
-  };
-});
-</script>
 </body>
 </html>
