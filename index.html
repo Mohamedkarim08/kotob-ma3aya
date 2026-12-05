@@ -1173,37 +1173,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 });
 </script>
-   <script>
-document.addEventListener('DOMContentLoaded', function(){
-  var ktbkInput = document.getElementById('ktbk-input');
-  var ktbkSend = document.getElementById('ktbk-send');
-  var aiInput = document.getElementById('aiUserInput');
-  var aiSend = document.getElementById('sendBtn');
-
-  // شات الروابط: Enter يبعت
-  if(ktbkInput){
-    ktbkInput.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){
-        e.preventDefault();
-        if(ktbkSend) ktbkSend.click();
-        setTimeout(()=> ktbkInput.focus(), 50);
-      }
-    });
-  }
-
-  // شات حل الواجب: Enter يبعت
-  if(aiInput){
-    aiInput.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){
-        e.preventDefault();
-        if(aiSend) aiSend.click();
-        setTimeout(()=> aiInput.focus(), 50);
-      }
-    });
-  }
-});
-</script>
-  <style>
+<style>
 /* === توحيد درجة رسالة الطالب في الاتنين - نفس اللون بالمللي === */
 .ktbk-u,
 #ktbk-msgs .ktbk-u,
@@ -1238,7 +1208,8 @@ document.addEventListener('DOMContentLoaded', function(){
   opacity: 1 !important;
 }
 </style>
-   <script>
+
+<script>
 // إصلاح زرار X - كل واحد يقفل لوحده بس
 document.addEventListener('DOMContentLoaded', function(){
 
@@ -1253,11 +1224,8 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   // 2. زرار X بتاع بوت حل الواجب - يقفل حل الواجب بس
-  // دور على أي زرار X جوه شاشة حل الواجب
   var aiBox = document.getElementById('ai-chat-window');
   if(aiBox){
-    var aiClose = aiBox.querySelector('.close-btn, .ai-close, [id*="close"], [class*="close"], span[onclick*="toggle"], button');
-    // لو لقيته، خليه يقفل حل الواجب بس
     var allBtns = aiBox.querySelectorAll('span, button, div');
     allBtns.forEach(function(btn){
       if(btn.textContent.trim() === '✖' || btn.textContent.trim() === 'X' || btn.textContent.trim() === '×'){
@@ -1265,7 +1233,6 @@ document.addEventListener('DOMContentLoaded', function(){
           e.preventDefault();
           e.stopPropagation();
           aiBox.style.display = 'none';
-          // متلمسش بوت الروابط خالص
         };
       }
     });
