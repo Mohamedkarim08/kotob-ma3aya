@@ -1267,34 +1267,6 @@ function hideAdminForm(){
   var admin = document.getElementById('adminForm');
   if(admin) admin.style.display = 'none';
 }
-
-function sendRate(){
-  var name = document.getElementById('rName').value.trim();
-  var stars = document.getElementById('rStars').value;
-  var msg = document.getElementById('rMsg').value.trim();
-
-  if(!name){
-    alert('اكتب اسمك الثلاثي الأول');
-    return;
-  }
-  if(!stars){
-    alert('اختار عدد النجوم الأول ⭐');
-    return;
-  }
-  if(!msg){
-    alert('اكتب رأيك في المكتبة الأول');
-    return;
-  }
-
-  // هنا التقييم اتبعت بنجاح
-  alert('شكرا يا ' + name + ' ❤️\nتقييمك وصل: ' + stars + ' نجوم');
-
-  // امسح الفورم واقفله
-  document.getElementById('rName').value = '';
-  document.getElementById('rStars').value = '';
-  document.getElementById('rMsg').value = '';
-  hideRateForm();
-}
 </script>
 </body>
 </html>
