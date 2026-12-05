@@ -1268,5 +1268,29 @@ function hideAdminForm(){
   if(admin) admin.style.display = 'none';
 }
 </script>
+   <script>
+function showRateForm(){
+  var admin = document.getElementById('adminForm');
+  if(admin) admin.style.display = 'none';
+  var rate = document.getElementById('rateForm');
+  if(rate) rate.style.display = 'flex';
+}
+function hideRateForm(){
+  var rate = document.getElementById('rateForm');
+  if(rate) rate.style.display = 'none';
+}
+function showAdminForm(){
+  var rate = document.getElementById('rateForm');
+  if(rate) rate.style.display = 'none';
+  var admin = document.getElementById('adminForm');
+  if(admin) admin.style.display = 'flex';
+}
+function hideAdminForm(){
+  var admin = document.getElementById('adminForm');
+  if(admin) admin.style.display = 'none';
+}
+</script>
+</body>
+</html>
 </body>
 </html>
