@@ -64,7 +64,7 @@ async def mycount(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(f"عندك {len(books)} كتاب 📖")
 
 def main():
-    token = os.environ.get("9133772888:AAFMO5eelpGZER4Cq0OtEywXCVmYcN9QUyg")
+    token = os.environ.get("BOT_TOKEN")
     app = ApplicationBuilder().token(token).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("help", help_cmd))
