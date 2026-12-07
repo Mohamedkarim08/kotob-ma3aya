@@ -657,10 +657,7 @@ const LINKS = {
 function linkBtn(text, url){ return `<a class="ktbk-link" href="${url}" target="_blank">${text} 🔗</a>`; }
 function reply(q){
   let qq = q.toLowerCase();
-
-  // رسالة واحدة ثابتة - هي دي اللي هتتبعت على طول
   const WELCOME = 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب';
-
   if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام') || qq.includes('بتعمل') || qq.includes('بتقدم') || qq.includes('بتسوي') || qq.includes('ايه ده') || qq.includes('مميزات') || qq.includes('تقدر') || qq.includes('بتفيد')) return WELCOME;
   if(qq.includes('التزام')) return '📝 فورم الالتزام 👇' + linkBtn('ادخل فورم الالتزام', LINKS.eltzam);
   if(qq.includes('عباقرة') || qq.includes('عبقري') || qq.includes('تحدي')) return '🧠🔥 <b>تحدي العباقرة</b><br>السؤال عليه 10 درجات، واللي يحله ياخد شهادة "عبقري كتبك معايا" باسمه' + linkBtn('ادخل تحدي العباقرة', LINKS.abakira);
@@ -696,20 +693,11 @@ function sendMsg(){
   inp.value = '';
   setTimeout(()=>{ addMsg(reply(val), false); }, 300);
 }
-document.getElementById('ktbk-send').onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendMsg(); };
-document.getElementById('ktbk-input').onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendMsg(); } };
-document.getElementById('ktbk-btn').onclick = function(){
-  var b = document.getElementById('ktbk-box');
-  b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
-};
-document.getElementById('ktbk-x').onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
 
-// ===== بوت الواجب / الكتب - نسخة واحدة بس =====
 var books = [];
 var pendingBooks = [];
 
 function getGradeForCard(card){
-  // 1. دور على أقرب قسم فيه عنوان
   var parent = card.closest('section, div');
   for(var i=0; i<5 && parent; i++){
     var h = parent.querySelector('h2, h3, h4, .grade-title, .section-title');
@@ -718,12 +706,10 @@ function getGradeForCard(card){
     }
     parent = parent.parentElement;
   }
-  // 2. لو ملقاش، دور على العنوان اللي قبل الكارت على طول
   var prev = card.previousElementSibling;
   if(prev) return prev.innerText.trim();
   return '';
 }
-
 function buildBooks(){
   books = [];
   document.querySelectorAll('.book-item').forEach(function(card){
@@ -740,7 +726,6 @@ function buildBooks(){
   });
 }
 buildBooks();
-
 function findBooks(text){
   text = text.toLowerCase();
   var filtered = books.filter(function(b){
@@ -756,8 +741,6 @@ function findBooks(text){
     if(text.includes('ماث') && n.includes('ماث')) match = true;
     return match;
   });
-
-  // لو قال الصف، فلتر بيه
   if(text.includes('تانية') || text.includes('ثانية')) filtered = filtered.filter(b => b.name.includes('تانية') || b.name.includes('ثانية') || b.name.includes('الثاني'));
   if(text.includes('اولى') || text.includes('أولى')) filtered = filtered.filter(b => b.name.includes('اولى') || b.name.includes('أولى'));
   if(text.includes('تالتة') || text.includes('ثالثة')) filtered = filtered.filter(b => b.name.includes('تالتة') || b.name.includes('ثالثة'));
@@ -767,13 +750,11 @@ function findBooks(text){
   if(text.includes('اعدادي') || text.includes('إعدادي')) filtered = filtered.filter(b => b.name.includes('اعدادي') || b.name.includes('إعدادي'));
   if(text.includes('ابتدائي')) filtered = filtered.filter(b => b.name.includes('ابتدائي'));
   if(text.includes('ثانوي')) filtered = filtered.filter(b => b.name.includes('ثانوي'));
-
   return filtered.length ? filtered : books.filter(b => {
     var n = b.name.toLowerCase();
     return (text.includes('معاصر') && n.includes('معاصر')) || (text.includes('ساينس') && n.includes('ساينس'));
   });
 }
-
 function addAIMsg(html, isUser){
   var box = document.getElementById('aiChatBody');
   if(!box) return;
@@ -784,14 +765,12 @@ function addAIMsg(html, isUser){
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
 }
-
 function localBotReply(text){
   text = text.toLowerCase();
   if(text.includes('اهلا') || text.includes('ازيك')) return 'اهلا بيك في كتب معايا ❤️ تحب ارشحلك كتاب ايه؟';
   if(text.includes('شكرا')) return 'العفو، نورتنا والله ✨';
   return 'فهمتك، جرب تسألني عن اسم كتاب معين وانا اجيبلك اللينك بتاعه على طول.';
 }
-
 function sendAIMessage(){
   var inp = document.getElementById('aiUserInput');
   if(!inp) return;
@@ -799,8 +778,6 @@ function sendAIMessage(){
   if(!val) return;
   addAIMsg(val, true);
   inp.value = '';
-
-  // لو بيرد برقم بعد ما سألناه انهي صف
   if(pendingBooks.length > 0 && !isNaN(parseInt(val))){
     var chosen = pendingBooks[parseInt(val)-1];
     if(chosen){
@@ -809,8 +786,6 @@ function sendAIMessage(){
       return;
     }
   }
-
-  // 1. يدور في الكتب الاول - بياخد اللينك من الكارت نفسه
   buildBooks();
   var matches = findBooks(val);
   if(matches.length === 1){
@@ -825,53 +800,42 @@ function sendAIMessage(){
     addAIMsg(msg, false);
     return;
   }
-
-   // 2. بنكمل مع Pollinations بس بمحاولتين
-addAIMsg('ثانية واحدة ...', false);
-var box = document.getElementById('aiChatBody');
-function tryAI(attempt){
-  fetch('https://text.pollinations.ai/' + encodeURIComponent('انت بوت موقع كتبك معايا، رد باجابة مختصرة رد بالعامية المصرية وباختصار: ' + val), { headers: { 'Accept': 'text/plain' } })
-  .then(function(r){
-    if(!r.ok) throw new Error('server busy');
-    return r.text();
-  })
-  .then(function(reply){
-    if(box.lastChild) box.removeChild(box.lastChild);
-    if(reply.includes('status') && reply.includes('503')){
-      if(attempt < 2){ tryAI(attempt + 1); return; }
-      addAIMsg('معلش ضغط شوية، بس دي الكتب اللي لقيتها ليك 👇', false);
-      if(matches.length) showBookCards(matches, false);
-      return;
-    } else {
-      addAIMsg(reply, false);
-    }
-  })
-  .catch(function(e){
-    if(attempt < 2){ setTimeout(function(){ tryAI(attempt + 1); }, 1000); return; }
-    if(box.lastChild) box.removeChild(box.lastChild);
-    addAIMsg('معلش ضغط شوية، بس دي الكتب اللي لقيتها ليك 👇', false);
-    if(matches.length) showBookCards(matches, false);
-  });
+  addAIMsg('ثانية واحدة ...', false);
+  var box = document.getElementById('aiChatBody');
+  function tryAI(attempt){
+    fetch('https://text.pollinations.ai/' + encodeURIComponent('انت بوت موقع كتبك معايا، رد باجابة مختصرة رد بالعامية المصرية وباختصار: ' + val), { headers: { 'Accept': 'text/plain' } })
+    .then(function(r){
+      if(!r.ok) throw new Error('server busy');
+      return r.text();
+    })
+    .then(function(reply){
+      if(box.lastChild) box.removeChild(box.lastChild);
+      if(reply.includes('status') && reply.includes('503')){
+        if(attempt < 2){ tryAI(attempt + 1); return; }
+        addAIMsg('معلش ضغط شوية، جرب تاني', false);
+        return;
+      } else {
+        addAIMsg(reply, false);
+      }
+    })
+    .catch(function(e){
+      if(attempt < 2){ setTimeout(function(){ tryAI(attempt + 1); }, 1000); return; }
+      if(box.lastChild) box.removeChild(box.lastChild);
+      addAIMsg('معلش ضغط شوية، جرب تاني', false);
+    });
+  }
+  tryAI(0);
 }
-tryAI(0);
- function showAdminForm(){
-  var f = document.getElementById('adminForm');
-  if(f) f.style.display = 'flex';
+function toggleAIChat(){
+  var w = document.getElementById('ai-chat-window');
+  if(!w) return;
+  var k = document.getElementById('ktbk-box');
+  if(k) k.style.display = 'none';
+  w.style.display = (w.style.display === 'flex' || w.style.display === 'block') ? 'none' : 'flex';
 }
-function hideAdminForm(){
-  var f = document.getElementById('adminForm');
-  if(f) f.style.display = 'none';
-}
- // ===== الميكروفون =====
-var mediaRecorder = null;
-var audioChunks = [];
-var isRecording = false;
-
 function toggleRecord(){
   var btn = document.getElementById('recordBtn');
   if(!btn) return;
-
-  // لو شغال تحويل الصوت لكلام - دي أسهل طريقة
   var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(Speech){
     if(isRecording){
@@ -913,8 +877,6 @@ function toggleRecord(){
     }
     return;
   }
-
-  // لو المتصفح مفيهوش SpeechRecognition، سجل صوت عادي
   if(!isRecording){
     navigator.mediaDevices.getUserMedia({ audio: true })
     .then(function(stream){
@@ -922,7 +884,7 @@ function toggleRecord(){
       audioChunks = [];
       mediaRecorder.ondataavailable = function(e){ audioChunks.push(e.data); };
       mediaRecorder.onstop = function(){
-        addAIMsg('وصلني الفويس بتاعك ✅ اكتبلي سؤالك كتابة بقى عشان أجاوبك صح، لأن تحويل الفويس لسه مش شغال على كل الموبايلات.', false);
+        addAIMsg('وصلني الفويس بتاعك ✅ اكتبلي سؤالك كتابة بقى عشان أجاوبك صح.', false);
       };
       mediaRecorder.start();
       isRecording = true;
@@ -940,241 +902,47 @@ function toggleRecord(){
     btn.style.background = '#f0f0f0';
   }
 }
-
+var mediaRecorder = null;
+var audioChunks = [];
+var isRecording = false;
 function handleFileUpload(input){
   if(!input.files || !input.files[0]) return;
   var file = input.files[0];
   addAIMsg('وصلتني الصورة / الملف: ' + file.name + ' 📎<br>اكتبلي بقى سؤالك عنها إيه؟', false);
   input.value = '';
 }
- function toggleAIChat(){
-  var w = document.getElementById('ai-chat-window');
-  if(!w) return;
-  // اقفل بوت الروابط لما تفتح ده
-  var k = document.getElementById('ktbk-box');
-  if(k) k.style.display = 'none';
-  w.style.display = (w.style.display === 'flex' || w.style.display === 'block') ? 'none' : 'flex';
+function showRateForm(){
+  var admin = document.getElementById('adminForm');
+  if(admin) admin.style.display = 'none';
+  var rate = document.getElementById('rateForm');
+  if(rate) rate.style.display = 'flex';
 }
-/* شاشة الروابط - ستايل واتساب */
-#ktbk-box{
-  position: fixed !important;
-  bottom: 90px !important;
-  left: 15px !important;
-  width: 330px !important;
-  height: 460px !important;
-  max-width: 92vw !important;
-  background: #ECE5DD !important;
-  border-radius: 12px !important;
-  box-shadow: 0 5px 25px rgba(0,0,0,.35) !important;
-  z-index: 99999 !important;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-  font-family: inherit;
+function hideRateForm(){
+  var rate = document.getElementById('rateForm');
+  if(rate) rate.style.display = 'none';
 }
-#ktbk-head{
-  background: #075E54 !important;
-  color: #fff !important;
-  padding: 12px !important;
-  font-weight: bold !important;
-  font-size: 14px !important;
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
+function showAdminForm(){
+  var rate = document.getElementById('rateForm');
+  if(rate) rate.style.display = 'none';
+  var admin = document.getElementById('adminForm');
+  if(admin) admin.style.display = 'flex';
 }
-#ktbk-msgs{
-  flex: 1 !important;
-  overflow-y: auto !important;
-  padding: 10px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 6px !important;
+function hideAdminForm(){
+  var admin = document.getElementById('adminForm');
+  if(admin) admin.style.display = 'none';
 }
-.ktbk-m{
-  max-width: 85% !important;
-  padding: 8px 10px !important;
-  border-radius: 10px !important;
-  font-size: 13px !important;
-  line-height: 1.5 !important;
-}
-.ktbk-u{
-  background: #DCF8C6 !important;
-  align-self: flex-start !important;
-  margin-left: auto !important;
-}
-.ktbk-b{
-  background: #fff !important;
-  align-self: flex-start !important;
-}
-#ktbk-in{
-  background: #fff !important;
-  padding: 8px !important;
-  display: flex !important;
-  gap: 6px !important;
-}
-#ktbk-input{
-  flex: 1 !important;
-  border: 1px solid #ddd !important;
-  border-radius: 20px !important;
-  padding: 8px 12px !important;
-  outline: none !important;
-}
-#ktbk-send{
-  background: #25D366 !important;
-  color: #fff !important;
-  border: none !important;
-  border-radius: 20px !important;
-  padding: 8px 16px !important;
-  font-weight: bold !important;
-  cursor: pointer !important;
-}
-</style>
-   <style>
-/* شاشة حل الواجب - ستايل واتساب */
-#ai-chat-window{
-  position: fixed !important;
-  bottom: 90px !important;
-  right: 15px !important;
-  width: 330px !important;
-  height: 500px !important;
-  max-width: 92vw !important;
-  background: #ECE5DD !important;
-  border-radius: 12px !important;
-  box-shadow: 0 5px 25px rgba(0,0,0,.35) !important;
-  z-index: 99999 !important;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-}
-.ai-chat-header{
-  background: #075E54 !important;
-  color: #fff !important;
-  padding: 12px !important;
-  font-weight: bold !important;
-  font-size: 14px !important;
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-}
-.ai-chat-body{
-  flex: 1 !important;
-  overflow-y: auto !important;
-  padding: 10px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 6px !important;
-  background: #ECE5DD !important;
-}
-.ai-msg{
-  max-width: 85% !important;
-  padding: 8px 10px !important;
-  border-radius: 10px !important;
-  font-size: 13px !important;
-  line-height: 1.5 !important;
-}
-.ai-msg.user{
-  background: #DCF8C6 !important;
-  align-self: flex-start !important;
-  margin-left: auto !important;
-}
-.ai-msg.bot{
-  background: #fff !important;
-  align-self: flex-start !important;
-}
-.ai-chat-footer{
-  background: #fff !important;
-  padding: 8px !important;
-  display: flex !important;
-  gap: 5px !important;
-  align-items: center !important;
-}
-#aiUserInput{
-  flex: 1 !important;
-  border: 1px solid #ddd !important;
-  border-radius: 20px !important;
-  padding: 8px 12px !important;
-  outline: none !important;
-}
-#sendBtn{
-  background: #25D366 !important;
-  color: #fff !important;
-  border: none !important;
-  border-radius: 20px !important;
-  padding: 8px 14px !important;
-  font-weight: bold !important;
-  cursor: pointer !important;
-}
-</style>
-   <style>
-/* زرار اللينك جوه الشات - شكل محترم */
-.ktbk-link{
-  display: block !important;
-  background: #25D366 !important;
-  color: #fff !important;
-  text-align: center !important;
-  padding: 10px !important;
-  margin: 8px 0 2px 0 !important;
-  border-radius: 10px !important;
-  font-weight: bold !important;
-  font-size: 13px !important;
-  text-decoration: none !important;
-  box-shadow: 0 2px 6px rgba(0,0,0,.15) !important;
-}
-.ktbk-link:active{
-  background: #1da851 !important;
-}
-</style>
-<style>
-/* === توحيد درجة رسالة الطالب في الاتنين - نفس اللون بالمللي === */
-.ktbk-u,
-#ktbk-msgs .ktbk-u,
-#ai-chat-window .user-msg,
-#ai-chat-window .msg-user,
-#ai-chat-window .user-message,
-#ai-chat-window div[class*="user"] {
-  background: #DCF8C6 !important;
-  color: #111111 !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  padding: 8px 12px !important;
-  border-radius: 12px !important;
-  opacity: 1 !important;
-  box-shadow: none !important;
-}
-
-/* === توحيد درجة رسالة البوت في الاتنين === */
-.ktbk-b,
-#ktbk-msgs .ktbk-b,
-#ai-chat-window .bot-msg,
-#ai-chat-window .msg-bot,
-#ai-chat-window .ai-message,
-#ai-chat-window div[class*="bot"] {
-  background: #FFFFFF !important;
-  color: #111111 !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  padding: 8px 12px !important;
-  border-radius: 12px !important;
-  border: 1px solid #E5E5E5 !important;
-  opacity: 1 !important;
-}
-</style>
-
-<script>
-// إصلاح زرار X - كل واحد يقفل لوحده بس
 document.addEventListener('DOMContentLoaded', function(){
-
-  // 1. زرار X بتاع بوت الروابط - يقفل الروابط بس
+  var sendBtn = document.getElementById('ktbk-send');
+  if(sendBtn) sendBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendMsg(); };
+  var ktbkInput = document.getElementById('ktbk-input');
+  if(ktbkInput) ktbkInput.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendMsg(); } };
+  var ktbkBtn = document.getElementById('ktbk-btn');
+  if(ktbkBtn) ktbkBtn.onclick = function(){
+    var b = document.getElementById('ktbk-box');
+    b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
+  };
   var ktbkX = document.getElementById('ktbk-x');
-  if(ktbkX){
-    ktbkX.onclick = function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      document.getElementById('ktbk-box').style.display = 'none';
-    };
-  }
-
-  // 2. زرار X بتاع بوت حل الواجب - يقفل حل الواجب بس
+  if(ktbkX) ktbkX.onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
   var aiBox = document.getElementById('ai-chat-window');
   if(aiBox){
     var allBtns = aiBox.querySelectorAll('span, button, div');
@@ -1188,58 +956,40 @@ document.addEventListener('DOMContentLoaded', function(){
       }
     });
   }
-
 });
 </script>
-   <script>
-function showRateForm(){
-  // اقفل فورم المسؤول لو مفتوح
-  var admin = document.getElementById('adminForm');
-  if(admin) admin.style.display = 'none';
 
-  // افتح فورم التقييم - لازم flex مش block عشان يترتب صح
-  var rate = document.getElementById('rateForm');
-  if(rate) rate.style.display = 'flex';
-}
-
-function hideRateForm(){
-  var rate = document.getElementById('rateForm');
-  if(rate) rate.style.display = 'none';
-}
-
-function showAdminForm(){
-  var rate = document.getElementById('rateForm');
-  if(rate) rate.style.display = 'none';
-  var admin = document.getElementById('adminForm');
-  if(admin) admin.style.display = 'flex';
-}
-
-function hideAdminForm(){
-  var admin = document.getElementById('adminForm');
-  if(admin) admin.style.display = 'none';
-}
-</script>
-   <script>
-function showRateForm(){
-  var admin = document.getElementById('adminForm');
-  if(admin) admin.style.display = 'none';
-  var rate = document.getElementById('rateForm');
-  if(rate) rate.style.display = 'flex';
-}
-function hideRateForm(){
-  var rate = document.getElementById('rateForm');
-  if(rate) rate.style.display = 'none';
-}
-function showAdminForm(){
-  var rate = document.getElementById('rateForm');
-  if(rate) rate.style.display = 'none';
-  var admin = document.getElementById('adminForm');
-  if(admin) admin.style.display = 'flex';
-}
-function hideAdminForm(){
-  var admin = document.getElementById('adminForm');
-  if(admin) admin.style.display = 'none';
-}
-</script>
+<style>
+/* شاشة الروابط - ستايل واتساب */
+#ktbk-box{ position: fixed !important; bottom: 90px !important; left: 15px !important; width: 330px !important; height: 460px !important; max-width: 92vw !important; background: #ECE5DD !important; border-radius: 12px !important; box-shadow: 0 5px 25px rgba(0,0,0,.35) !important; z-index: 99999 !important; display: none; flex-direction: column; overflow: hidden; font-family: inherit; }
+#ktbk-head{ background: #075E54 !important; color: #fff !important; padding: 12px !important; font-weight: bold !important; font-size: 14px !important; display: flex !important; justify-content: space-between !important; align-items: center !important; }
+#ktbk-msgs{ flex: 1 !important; overflow-y: auto !important; padding: 10px !important; display: flex !important; flex-direction: column !important; gap: 6px !important; }
+.ktbk-m{ max-width: 85% !important; padding: 8px 10px !important; border-radius: 10px !important; font-size: 13px !important; line-height: 1.5 !important; }
+.ktbk-u{ background: #DCF8C6 !important; align-self: flex-start !important; margin-left: auto !important; }
+.ktbk-b{ background: #fff !important; align-self: flex-start !important; }
+#ktbk-in{ background: #fff !important; padding: 8px !important; display: flex !important; gap: 6px !important; }
+#ktbk-input{ flex: 1 !important; border: 1px solid #ddd !important; border-radius: 20px !important; padding: 8px 12px !important; outline: none !important; }
+#ktbk-send{ background: #25D366 !important; color: #fff !important; border: none !important; border-radius: 20px !important; padding: 8px 16px !important; font-weight: bold !important; cursor: pointer !important; }
+</style>
+<style>
+/* شاشة حل الواجب - ستايل واتساب */
+#ai-chat-window{ position: fixed !important; bottom: 90px !important; right: 15px !important; width: 330px !important; height: 500px !important; max-width: 92vw !important; background: #ECE5DD !important; border-radius: 12px !important; box-shadow: 0 5px 25px rgba(0,0,0,.35) !important; z-index: 99999 !important; display: none; flex-direction: column; overflow: hidden; }
+.ai-chat-header{ background: #075E54 !important; color: #fff !important; padding: 12px !important; font-weight: bold !important; font-size: 14px !important; display: flex !important; justify-content: space-between !important; align-items: center !important; }
+.ai-chat-body{ flex: 1 !important; overflow-y: auto !important; padding: 10px !important; display: flex !important; flex-direction: column !important; gap: 6px !important; background: #ECE5DD !important; }
+.ai-msg{ max-width: 85% !important; padding: 8px 10px !important; border-radius: 10px !important; font-size: 13px !important; line-height: 1.5 !important; }
+.ai-msg.user{ background: #DCF8C6 !important; align-self: flex-start !important; margin-left: auto !important; }
+.ai-msg.bot{ background: #fff !important; align-self: flex-start !important; }
+.ai-chat-footer{ background: #fff !important; padding: 8px !important; display: flex !important; gap: 5px !important; align-items: center !important; }
+#aiUserInput{ flex: 1 !important; border: 1px solid #ddd !important; border-radius: 20px !important; padding: 8px 12px !important; outline: none !important; }
+#sendBtn{ background: #25D366 !important; color: #fff !important; border: none !important; border-radius: 20px !important; padding: 8px 14px !important; font-weight: bold !important; cursor: pointer !important; }
+</style>
+<style>
+.ktbk-link{ display: block !important; background: #25D366 !important; color: #fff !important; text-align: center !important; padding: 10px !important; margin: 8px 0 2px 0 !important; border-radius: 10px !important; font-weight: bold !important; font-size: 13px !important; text-decoration: none !important; box-shadow: 0 2px 6px rgba(0,0,0,.15) !important; }
+.ktbk-link:active{ background: #1da851 !important; }
+</style>
+<style>
+.ktbk-u, #ktbk-msgs .ktbk-u, #ai-chat-window .user-msg, #ai-chat-window .msg-user, #ai-chat-window .user-message, #ai-chat-window div[class*="user"] { background: #DCF8C6 !important; color: #111111 !important; font-size: 14px !important; font-weight: 600 !important; padding: 8px 12px !important; border-radius: 12px !important; opacity: 1 !important; box-shadow: none !important; }
+.ktbk-b, #ktbk-msgs .ktbk-b, #ai-chat-window .bot-msg, #ai-chat-window .msg-bot, #ai-chat-window .ai-message, #ai-chat-window div[class*="bot"] { background: #FFFFFF !important; color: #111111 !important; font-size: 14px !important; font-weight: 400 !important; padding: 8px 12px !important; border-radius: 12px !important; border: 1px solid #E5E5E5 !important; opacity: 1 !important; }
+</style>
 </body>
 </html>
