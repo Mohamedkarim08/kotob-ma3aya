@@ -3,25 +3,13 @@ import random
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
-# قايمة الكتب - هنبدأ فاضية
 books = []
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(
-        "أهلا بيك في بوت كتبي معايا 📚\n"
-        "اكتب /help عشان تشوف كل الأوامر"
-    )
+    await update.message.reply_text("أهلا بيك في بوت كتبي معايا 📚\nاكتب /help عشان تشوف كل الأوامر")
 
 async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(
-        "الأوامر:\n"
-        "/books - عرض كل الكتب\n"
-        "/addbook اسم الكتاب - اضافة كتاب\n"
-        "/deletebook اسم الكتاب - حذف كتاب\n"
-        "/random - كتاب عشوائي\n"
-        "/search كلمة - بحث في الكتب\n"
-        "/mycount - عدد كتبك"
-    )
+    await update.message.reply_text("الأوامر:\n/books - عرض كل الكتب\n/addbook اسم الكتاب - اضافة كتاب\n/deletebook اسم الكتاب - حذف كتاب\n/random - كتاب عشوائي\n/search كلمة - بحث في الكتب\n/mycount - عدد كتبك")
 
 async def books_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not books:
