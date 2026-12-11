@@ -527,19 +527,21 @@ function toggleAIChat(){ var w=document.getElementById('ai-chat-window'); if(w){
 </div>
 
 <script>
-// بوت المسؤول
-const TOKEN_ADMIN = '8605538102:AAEH_g9b0fFr9AKc7f-0nyuCTR7B555_W7o';
-const CHAT_ID_ADMIN = 5698534303;
-
-// بوت التقييم
-const TOKEN_RATE = '9261968322:AAGeTSQObaRuSGF7IxCKWDztei1vyQGpV1c';
-const CHAT_ID_RATE = 5698534303;
+const WORKER_URL = 'https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev';
 
 async function sendToAdminBot(text){
-  await fetch(`https://api.telegram.org/bot${TOKEN_ADMIN}/sendMessage`, {
+  await fetch(WORKER_URL, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({chat_id: CHAT_ID_ADMIN, text: text})
+    body: JSON.stringify({ type: 'admin', text: text })
+  });
+}
+
+async function sendToRateBot(text){
+  await fetch(WORKER_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ type: 'rate', text: text })
   });
 }
 
