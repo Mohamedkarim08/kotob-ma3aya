@@ -544,6 +544,27 @@ async function sendToRateBot(text){
     body: JSON.stringify({ type: 'rate', text: text })
   });
 }
+
+async function sendToRateBot(text){
+  await fetch(`https://api.telegram.org/bot${TOKEN_RATE}/sendMessage`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({chat_id: CHAT_ID_RATE, text: text})
+  });
+}
+
+// زرار تحويل للمسؤول - بيبعت لبوت المسؤول
+async function sendToAdmin(){
+  let name = document.getElementById('senderName').value.trim();
+  let contact = document.getElementById('senderContact').value.trim();
+  let msg = document.getElementById('senderMsg').value.trim();
+  if(!name || !msg) return alert('اكتب اسمك ورسالتك الأول يا بطل 😊');
+  let text = `📩 رسالة جديدة من موقع كتبك معايا\n\n👤 الاسم: ${name}\n📞 للتواصل: ${contact}\n📝 الرسالة: ${msg}`;
+  await sendToAdminBot(text);
+  alert('تمام يا بطل ✅ رسالتك وصلت للمسؤول');
+  hideAdminForm();
+}
+
 // زرار التقييم - بيبعت لبوت التقييم
 async function sendRate(){
   let name = document.getElementById('rName').value.trim();
